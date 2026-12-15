@@ -183,7 +183,6 @@
 
 <script>
 (function() {
-  // Draw Red Woods silhouette background
   var bgCanvas = document.getElementById('bg-trees');
   var bgCtx = bgCanvas.getContext('2d');
   function drawTitleTrees() {
@@ -202,13 +201,21 @@
   drawTitleTrees();
   window.addEventListener('resize', drawTitleTrees);
 
-  // SAVE DATA & PROGRESSION
-  var coins = parseInt(localStorage.getItem('rw_coins') || '50', 10);
-  var unlockedSecret = localStorage.getItem('rw_secret') === 'true';
-  var ownedChars = JSON.parse(localStorage.getItem('rw_chars') || '["Jim"]');
-  var equippedWeapon = localStorage.getItem('rw_weapon') || 'Flashlight';
-  var selectedSkin = localStorage.getItem('rw_skin') || 'Jim';
-  var questsDone = JSON.parse(localStorage.getItem('rw_quests') || '{"cp":false,"crouch":false,"hide":false,"sudie":false}');
+  var coins = 50;
+  var unlockedSecret = false;
+  var ownedChars = ['Jim'];
+  var equippedWeapon = 'Flashlight';
+  var selectedSkin = 'Jim';
+  var questsDone = { cp: false, crouch: false, hide: false, sudie: false };
+
+  try {
+    if (localStorage.getItem('rw_coins')) coins = parseInt(localStorage.getItem('rw_coins'), 10);
+    if (localStorage.getItem('rw_secret')) unlockedSecret = localStorage.getItem('rw_secret') === 'true';
+    if (localStorage.getItem('rw_chars')) ownedChars = JSON.parse(localStorage.getItem('rw_chars'));
+    if (localStorage.getItem('rw_weapon')) equippedWeapon = localStorage.getItem('rw_weapon');
+    if (localStorage.getItem('rw_skin')) selectedSkin = localStorage.getItem('rw_skin');
+    if (localStorage.getItem('rw_quests')) questsDone = JSON.parse(localStorage.getItem('rw_quests'));
+  } catch (e) {}
 
   function updateWalletUI() {
     document.getElementById('lobby-wallet').textContent = 'Coins: ' + coins;
@@ -223,16 +230,3 @@
       localStorage.setItem('rw_chars', JSON.stringify(ownedChars));
       localStorage.setItem('rw_weapon', equippedWeapon);
       localStorage.setItem('rw_skin', selectedSkin);
-      localStorage.setItem('rw_quests', JSON.stringify(questsDone));
-    } catch (e) {}
-    updateWalletUI();
-  }
-
-  // AUDIO & CREEPY DAISY BELL MUSIC BOX
-  var musicOn = false;
-  var audioCtx = null;
-  var daisyTimer = null;
-  var daisyStep = 0;
-
-  // Daisy Bell ("Daisy, Daisy, give me your answer do...")
-  var daisyNotes = [
