@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to the Red Woods</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Georgia', serif; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #0a0000; color: #ffdddd; }
+
+  /* TITLE SCREEN (Uses title.png in your GitHub repo) */
+  #title-screen {
+    position: fixed; inset: 0;
+    background: #1a0000 url('title.png') no-repeat center center;
+    background-size: 100% 100%;
+    z-index: 10;
+  }
+
+  /* POLISHED CLICKABLE BUTTONS OVER YOUR IMAGE */
+  .hotspot {
+    position: absolute; cursor: pointer;
+    border-radius: 12px; transition: transform 0.12s, box-shadow 0.2s, background 0.2s;
+  }
+  .hotspot:hover { background: rgba(255, 0, 0, 0.22); box-shadow: 0 0 22px rgba(255, 30, 30, 0.85); transform: scale(1.04); }
+  .hotspot:active { transform: scale(0.92); }
+
+  #btn-music      { top: 2.5%; left: 0.8%; width: 21.5%; height: 8.5%; }
+  #btn-settings   { top: 2.5%; left: 23.2%; width: 14.5%; height: 8.5%; }
+  #btn-fullscreen { top: 13%;  left: 0.8%; width: 19.5%; height: 8.5%; }
+  #btn-play       { top: 47%;  left: 32%;  width: 30%;   height: 11.5%; }
+  #btn-shop       { top: 72%;  left: 3.5%; width: 15%;   height: 10%; }
+  #btn-chars      { top: 72%;  left: 22.5%;width: 28%;   height: 10%; }
+  #btn-quests     { top: 72%;  left: 53.5%;width: 19%;   height: 10%; }
+  #btn-sudie      { top: 72%;  left: 75.5%;width: 21%;   height: 10%; }
+
+  /* POPUP WINDOWS */
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
+    z-index: 50; align-items: center; justify-content: center;
+  }
+  .modal-box {
+    background: #1c0404; border: 3px solid #990000; border-radius: 14px;
+    padding: 25px; width: 460px; max-width: 92%; text-align: center;
+    box-shadow: 0 0 40px #ff000066; animation: popIn 0.18s ease-out;
+  }
+  @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-box h2 { color: #ff3b3b; margin-bottom: 12px; font-size: 26px; }
+  .modal-box p { margin-bottom: 14px; line-height: 1.45; font-size: 16px; }
+  .ui-btn {
+    background: #5c0000; color: #fff; border: 2px solid #ff3b3b;
+    padding: 10px 20px; margin: 6px; border-radius: 8px; cursor: pointer;
+    font-size: 16px; transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+  }
+  .ui-btn:hover { background: #940000; transform: scale(1.06); box-shadow: 0 0 12px #ff3b3b; }
+  .ui-btn:active { transform: scale(0.92); }
+  input {
+    padding: 10px; width: 82%; border-radius: 6px; border: 2px solid #8a0000;
+    background: #0d0000; color: #fff; font-size: 16px; margin-bottom: 10px; text-align: center;
+  }
+
+  /* IN-GAME HUD */
+  #hud { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  #top-controls {
+    pointer-events: auto; position: absolute; top: 15px; right: 15px; display: flex; gap: 8px;
+  }
+  .hud-btn {
+    background: #4a0000; color: white; border: 2px solid #ff2a2a;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px;
+    transition: transform 0.1s, background 0.2s;
+  }
+  .hud-btn:hover { background: #850000; transform: scale(1.05); }
+  .hud-btn:active { transform: scale(0.92); }
+  #status-bar {
+    position: absolute; top: 15px; left: 15px; background: rgba(20,0,0,0.82);
+    padding: 10px 15px; border-radius: 8px; border: 1px solid #900; font-size: 14px; line-height: 1.5;
+  }
+  #story-banner {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: rgba(12, 0, 0, 0.9); border: 2px solid #a00; padding: 12px 22px;
+    border-radius: 10px; max-width: 85%; text-align: center; font-size: 16px;
+  }
+  #controls-hint {
+    position: absolute; bottom: 85px; left: 15px; background: rgba(0,0,0,0.65);
+    padding: 8px 12px; border-radius: 6px; font-size: 12px; color: #ffaaaa;
+  }
+  #crosshair {
+    position: absolute; top: 50%; left: 50%; width: 8px; height: 8px;
+    background: rgba(255,255,255,0.7); border-radius: 50%; transform: translate(-50%, -50%);
+  }
+</style>
+</head>
+<body>
+
+<!-- TITLE SCREEN -->
+<div id="title-screen">
+  <div id="btn-music" class="hotspot" title="Toggle Scary Music"></div>
+  <div id="btn-settings" class="hotspot" title="Settings & Admin Code"></div>
+  <div id="btn-fullscreen" class="hotspot" title="Full Screen"></div>
+  <div id="btn-play" class="hotspot" title="Play Story"></div>
+  <div id="btn-shop" class="hotspot" title="Shop"></div>
+  <div id="btn-chars" class="hotspot" title="Characters"></div>
+  <div id="btn-quests" class="hotspot" title="Quests"></div>
+  <div id="btn-sudie" class="hotspot" title="Sudie Halls"></div>
+</div>
+
+<!-- IN-GAME HUD -->
+<div id="hud">
+  <div id="status-bar">
+    <b>Coins:</b> <span id="coin-count">50</span> | <b>Checkpoints:</b> <span id="cp-count">0/3</span><br>
+    <b>State:</b> <span id="player-state">Walking</span> | <b>Weapon:</b> <span id="weapon-name">Flashlight</span>
+  </div>
+  <div id="top-controls">
+    <button class="hud-btn" id="hud-fs-btn">FULL SCREEN</button>
+    <button class="hud-btn" id="pause-btn">PAUSE (P)</button>
+  </div>
+  <div id="controls-hint">
+    <b>WASD:</b> Move | <b>Left/Right Arrows or Mouse:</b> Turn | <b>C:</b> Crouch (Silent)<br>
+    <b>E:</b> Hide in Bush / Climb Tree | <b>F:</b> Use Weapon / Stun Monster
+  </div>
+  <div id="crosshair"></div>
+  <div id="story-banner">Welcome to The Red Woods...</div>
+</div>
+
+<!-- POPUP MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-box" id="modal-content"></div>
+</div>
+
+<script src="https://cloudflare.com"></script>
+<script>
+  let coins = parseInt(localStorage.getItem('rw_coins') || '50');
+  let unlockedSecret = localStorage.getItem('rw_secret') === 'true';
+  let equippedWeapon = localStorage.getItem('rw_weapon') || 'Flashlight';
+  let selectedSkin = localStorage.getItem('rw_skin') || 'Jim';
+  let musicOn = false;
+  let audioCtx = null;
+  let droneOsc = null;
+  let isPaused = false;
+  let gameActive = false;
+  let sudieMode = false;
+  let checkpointsReached = 0;
+
+  function saveProgress() {
+    localStorage.setItem('rw_coins', coins);
+    localStorage.setItem('rw_secret', unlockedSecret);
+    localStorage.setItem('rw_weapon', equippedWeapon);
+    localStorage.setItem('rw_skin', selectedSkin);
+  }
+
+  function playClick() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(55, audioCtx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+  }
+
+  function toggleMusic() {
+    playClick();
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    musicOn = !musicOn;
+    if (musicOn && !droneOsc) {
+      droneOsc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      droneOsc.type = 'sawtooth';
+      droneOsc.frequency.value = 46;
+      g.gain.value = 0.04;
+      droneOsc.connect(g); g.connect(audioCtx.destination);
+      droneOsc.start();
+    } else if (!musicOn && droneOsc) {
+      droneOsc.stop(); droneOsc = null;
+    }
+    showModal("Scary Music", "<p>Background horror ambience is now <b>" + (musicOn ? "ON" : "OFF") + "</b>.</p>");
+  }
+
+  function toggleFullScreen() {
+    playClick();
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
+    else document.exitFullscreen().catch(function(){});
+  }
+
+  function showModal(title, html, showClose) {
+    if (showClose === undefined) showClose = true;
+    const m = document.getElementById('modal');
+    const c = document.getElementById('modal-content');
+    c.innerHTML = "<h2>" + title + "</h2>" + html + (showClose ? '<br><button class="ui-btn" onclick="closeModal()">Close</button>' : '');
+    m.style.display = 'flex';
+  }
+  window.closeModal = function() { playClick(); document.getElementById('modal').style.display = 'none'; };
+
+  document.getElementById('btn-music').onclick = toggleMusic;
+  document.getElementById('btn-fullscreen').onclick = toggleFullScreen;
+  document.getElementById('hud-fs-btn').onclick = toggleFullScreen;
+
+  document.getElementById('btn-settings').onclick = function() {
+    playClick();
+    showModal("Settings & Admin Code",
+      '<p>Enter Secret Admin Code to unlock the hidden character &amp; universal weapon:</p>' +
+      '<input id="admin-input" placeholder="Enter code..." />' +
+      '<br><button class="ui-btn" onclick="redeemCode()">Redeem Code</button>'
+    );
+  };
+
+  window.redeemCode = function() {
+    playClick();
+    const val = document.getElementById('admin-input').value.trim().toLowerCase();
+    if (val === "luke and grant") {
+      unlockedSecret = true;
+      equippedWeapon = "Admin Soul Blade (All Skins)";
+      saveProgress();
+      showModal("ADMIN CODE ACCEPTED!", "<p>Unlocked <b>The Red Woods Guardian</b> secret character AND the <b>Admin Soul Blade</b>—usable on ANY skin!</p>");
+    } else {
+      showModal("Wrong Code", "<p>Invalid code. Hint: Enter the two tutorial helpers' names (<b>Luke and Grant</b>).</p>");
+    }
+  };
+
+  document.getElementById('btn-shop').onclick = function() {
+    playClick();
+    let adminHtml = unlockedSecret ? '<p><b>Admin Weapon</b> - Equip Soul Blade on ' + selectedSkin + '</p><button class="ui-btn" onclick="equipAdmin()">Equip Soul Blade</button>' : '';
+    showModal("Lobby Shop (Coins: " + coins + ")",
+      '<p><b>Hunter Pack</b> - Starts with Bear Trap (30 Coins)</p>' +
