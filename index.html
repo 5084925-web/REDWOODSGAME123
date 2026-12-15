@@ -2,119 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welcome to the Red Woods</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: Georgia, serif; }
-  body, html { width: 100%; height: 100%; overflow: hidden; background: #140000; color: #ffdddd; }
-
-  #title-screen {
-    position: fixed; inset: 0; z-index: 10;
-    background: radial-gradient(circle at 50% 45%, #a80000 0%, #3d0000 65%, #120000 100%);
-    display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
-  }
-  #bg-trees { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  #title-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 1; }
-
-  .top-bar { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-  .top-row { display: flex; gap: 12px; align-items: center; }
-  .menu-btn {
-    background: rgba(110, 0, 0, 0.9); color: #ffcccc; border: 2px solid #590000;
-    padding: 10px 22px; border-radius: 12px; font-size: 20px; font-weight: bold; cursor: pointer;
-    text-shadow: 2px 2px 4px #000; box-shadow: 0 4px 12px rgba(0,0,0,0.7);
-    transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
-  }
-  .menu-btn:hover { background: #b30000; box-shadow: 0 0 22px #ff2222; transform: scale(1.06); }
-  .menu-btn:active { transform: scale(0.91); }
-
-  #lobby-wallet {
-    background: rgba(20, 0, 0, 0.85); border: 2px solid #990000; padding: 10px 16px;
-    border-radius: 12px; font-size: 18px; color: #ffdd77; font-weight: bold;
-  }
-
-  .center-area { position: relative; z-index: 3; text-align: center; margin-top: -15px; }
-  .game-title {
-    font-size: clamp(28px, 5vw, 58px); color: #120000; letter-spacing: 3px;
-    text-shadow: 0 0 14px #ff1a1a, 0 0 5px #ff0000; font-weight: bold; margin-bottom: 24px;
-  }
-  #btn-play {
-    font-size: clamp(24px, 3.5vw, 36px); padding: 16px 46px;
-    background: rgba(125, 0, 0, 0.92); border: 2px solid #ff2a2a;
-  }
-
-  .bottom-bar {
-    position: relative; z-index: 3; display: flex; flex-wrap: wrap;
-    justify-content: space-around; gap: 12px; padding-bottom: 12px;
-  }
-  .bottom-bar .menu-btn { font-size: clamp(16px, 2.2vw, 24px); padding: 12px 26px; }
-
-  #cutscene-screen {
-    display: none; position: fixed; inset: 0; z-index: 30; background: #090000;
-    flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
-  }
-  #cutscene-art {
-    width: 680px; max-width: 94%; height: 320px; border: 3px solid #990000; border-radius: 14px;
-    background: #1a0303; margin-bottom: 20px; box-shadow: 0 0 35px #ff000055;
-  }
-  #cutscene-text {
-    max-width: 720px; font-size: 20px; line-height: 1.55; margin-bottom: 22px; min-height: 95px;
-  }
-
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
-    z-index: 50; align-items: center; justify-content: center;
-  }
-  .modal-box {
-    background: #1c0404; border: 3px solid #990000; border-radius: 14px;
-    padding: 24px; width: 490px; max-width: 94%; text-align: center;
-    box-shadow: 0 0 40px #ff000066;
-  }
-  .modal-box h2 { color: #ff3b3b; margin-bottom: 12px; font-size: 26px; }
-  .modal-body { margin-bottom: 16px; line-height: 1.5; font-size: 16px; white-space: pre-line; }
-  .modal-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .ui-btn {
-    background: #5c0000; color: #fff; border: 2px solid #ff3b3b;
-    padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 15px;
-    transition: transform 0.1s, background 0.2s;
-  }
-  .ui-btn:hover { background: #940000; transform: scale(1.06); }
-  .ui-btn:active { transform: scale(0.91); }
-  #admin-input {
-    display: none; padding: 10px; width: 82%; border-radius: 6px; border: 2px solid #8a0000;
-    background: #0d0000; color: #fff; font-size: 16px; margin: 0 auto 14px auto; text-align: center;
-  }
-
-  #game-canvas { display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
-  #hud { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; }
-  #top-controls { pointer-events: auto; position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; }
-  .hud-btn {
-    background: #4a0000; color: white; border: 2px solid #ff2a2a;
-    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold;
-    transition: transform 0.1s, background 0.2s;
-  }
-  .hud-btn:hover { background: #850000; transform: scale(1.05); }
-  .hud-btn:active { transform: scale(0.91); }
-  #status-bar {
-    position: absolute; top: 15px; left: 15px; background: rgba(20,0,0,0.85);
-    padding: 10px 15px; border-radius: 8px; border: 1px solid #900; font-size: 14px; line-height: 1.5;
-  }
-  #controls-hint {
-    position: absolute; bottom: 85px; left: 15px; background: rgba(0,0,0,0.75);
-    padding: 8px 12px; border-radius: 6px; font-size: 13px; color: #ffbbbb;
-  }
-  #story-banner {
-    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: rgba(12, 0, 0, 0.92); border: 2px solid #a00; padding: 12px 22px;
-    border-radius: 10px; max-width: 88%; text-align: center; font-size: 16px;
-  }
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;font-family:Georgia,serif}
+body,html{width:100%;height:100%;overflow:hidden;background:#140000;color:#fdd}
+#title-screen{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 45%,#a80000 0%,#3d0000 65%,#120000 100%);display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+#bg-trees{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#title-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1}
+.top-bar,.center-area,.bottom-bar{position:relative;z-index:3}
+.top-bar{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.top-row{display:flex;gap:12px;align-items:center}
+.menu-btn{background:rgba(110,0,0,.9);color:#fcc;border:2px solid #590000;padding:10px 22px;border-radius:12px;font-size:20px;font-weight:bold;cursor:pointer;text-shadow:2px 2px 4px #000;transition:transform .12s,background .2s,box-shadow .2s}
+.menu-btn:hover{background:#b30000;box-shadow:0 0 22px #ff2222;transform:scale(1.06)}
+.menu-btn:active{transform:scale(.91)}
+#lobby-wallet{background:rgba(20,0,0,.85);border:2px solid #900;padding:10px 16px;border-radius:12px;font-size:18px;color:#fd7;font-weight:bold}
+.center-area{text-align:center;margin-top:-15px}
+.game-title{font-size:clamp(28px,5vw,58px);color:#120000;letter-spacing:3px;text-shadow:0 0 14px #ff1a1a,0 0 5px #f00;font-weight:bold;margin-bottom:24px}
+#btn-play{font-size:clamp(24px,3.5vw,36px);padding:16px 46px;background:rgba(125,0,0,.92);border:2px solid #ff2a2a}
+.bottom-bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;padding-bottom:12px}
+#cutscene-screen{display:none;position:fixed;inset:0;z-index:30;background:#090000;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#cutscene-art{width:680px;max-width:94%;height:300px;border:3px solid #900;border-radius:14px;background:#1a0303;margin-bottom:18px}
+#cutscene-text{max-width:720px;font-size:20px;line-height:1.5;margin-bottom:20px;min-height:90px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;align-items:center;justify-content:center}
+.modal-box{background:#1c0404;border:3px solid #900;border-radius:14px;padding:24px;width:490px;max-width:94%;text-align:center;box-shadow:0 0 40px #ff000066}
+.modal-box h2{color:#ff3b3b;margin-bottom:12px;font-size:26px}
+.modal-body{margin-bottom:16px;line-height:1.5;font-size:16px;white-space:pre-line}
+.modal-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ui-btn{background:#5c0000;color:#fff;border:2px solid #ff3b3b;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:15px}
+.ui-btn:hover{background:#940000}
+#admin-input{display:none;padding:10px;width:82%;border-radius:6px;border:2px solid #8a0000;background:#0d0000;color:#fff;font-size:16px;margin:0 auto 14px auto;text-align:center}
+#game-canvas{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:1}
+#hud{display:none;position:fixed;inset:0;pointer-events:none;z-index:5}
+#top-controls{pointer-events:auto;position:absolute;top:15px;right:15px;display:flex;gap:8px}
+.hud-btn{background:#4a0000;color:#fff;border:2px solid #ff2a2a;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:bold}
+.hud-btn:hover{background:#850000}
+#status-bar{position:absolute;top:15px;left:15px;background:rgba(20,0,0,.85);padding:10px 15px;border-radius:8px;border:1px solid #900;font-size:14px;line-height:1.5}
+#controls-hint{position:absolute;bottom:85px;left:15px;background:rgba(0,0,0,.75);padding:8px 12px;border-radius:6px;font-size:13px;color:#fbb}
+#story-banner{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(12,0,0,.92);border:2px solid #a00;padding:12px 22px;border-radius:10px;max-width:88%;text-align:center;font-size:16px}
 </style>
 </head>
 <body>
-
 <div id="title-screen">
   <canvas id="bg-trees"></canvas>
   <img id="title-photo" src="title.png" onerror="this.style.display='none'" alt="">
-
   <div class="top-bar">
     <div class="top-row">
       <button class="menu-btn" id="btn-music">MUSIC: OFF</button>
@@ -123,12 +53,10 @@
     </div>
     <button class="menu-btn" id="btn-fullscreen">FULL SCREEN</button>
   </div>
-
   <div class="center-area">
     <div class="game-title">WELCOME TO THE RED WOODS</div>
     <button class="menu-btn" id="btn-play">PLAY STORY</button>
   </div>
-
   <div class="bottom-bar">
     <button class="menu-btn" id="btn-shop">SHOP</button>
     <button class="menu-btn" id="btn-chars">CHARACTERS</button>
@@ -136,16 +64,14 @@
     <button class="menu-btn" id="btn-sudie">SUDIE HALLS</button>
   </div>
 </div>
-
 <div id="cutscene-screen">
-  <canvas id="cutscene-art" width="680" height="320"></canvas>
+  <canvas id="cutscene-art" width="680" height="300"></canvas>
   <div id="cutscene-text"></div>
   <div class="modal-buttons">
     <button class="ui-btn" id="cutscene-next">Next</button>
     <button class="ui-btn" id="cutscene-skip">Skip to Game</button>
   </div>
 </div>
-
 <canvas id="game-canvas"></canvas>
 <div id="hud">
   <div id="status-bar">
@@ -158,12 +84,9 @@
     <button class="hud-btn" id="hud-fs-btn">FULL SCREEN</button>
     <button class="hud-btn" id="pause-btn">PAUSE (P)</button>
   </div>
-  <div id="controls-hint">
-    W/S: Walk | A/D or Arrows: Turn | C: Crouch (Silent) | E: Hide in Bush / Climb Tree | F: Stun Monsters
-  </div>
+  <div id="controls-hint">W/S: Walk | A/D or Arrows: Turn | C: Crouch (Silent) | E: Hide in Bush / Climb Tree | F: Stun Monsters</div>
   <div id="story-banner">Welcome to The Red Woods...</div>
 </div>
-
 <div id="modal" class="modal">
   <div class="modal-box">
     <h2 id="modal-title">Title</h2>
@@ -172,740 +95,240 @@
     <div class="modal-buttons" id="modal-buttons"></div>
   </div>
 </div>
-
 <script>
-(function() {
-  var bgCanvas = document.getElementById('bg-trees');
-  var bgCtx = bgCanvas.getContext('2d');
-  function drawTitleTrees() {
-    bgCanvas.width = window.innerWidth;
-    bgCanvas.height = window.innerHeight;
-    bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-    bgCtx.fillStyle = '#0d0000';
-    for (var i = 0; i < 28; i++) {
-      var x = (i / 28) * bgCanvas.width + (i % 3) * 12;
-      var w = 10 + (i % 4) * 6;
-      bgCtx.fillRect(x, 0, w, bgCanvas.height);
-      bgCtx.fillRect(x - 18, bgCanvas.height * 0.25, 45, 5);
-      bgCtx.fillRect(x - 10, bgCanvas.height * 0.45, 35, 4);
-    }
-  }
-  drawTitleTrees();
-  window.addEventListener('resize', drawTitleTrees);
+(function(){
+  var bgC=document.getElementById('bg-trees'),bgX=bgC.getContext('2d');
+  function drawTrees(){bgC.width=window.innerWidth;bgC.height=window.innerHeight;bgX.fillStyle='#0d0000';for(var i=0;i<28;i++){var x=(i/28)*bgC.width+(i%3)*12;bgX.fillRect(x,0,12+(i%4)*5,bgC.height);}}
+  drawTrees();window.addEventListener('resize',drawTrees);
 
-  var coins = 50;
-  var unlockedSecret = false;
-  var ownedChars = new Array('Jim');
-  var equippedWeapon = 'Flashlight';
-  var selectedSkin = 'Jim';
-  var questsDone = { cp: false, crouch: false, hide: false, sudie: false };
+  var coins=50,unlockedSecret=false,ownedChars=new Array('Jim'),equippedWeapon='Flashlight',selectedSkin='Jim',questsDone={cp:false,crouch:false,hide:false,sudie:false};
+  try{
+    if(localStorage.getItem('rw_coins'))coins=parseInt(localStorage.getItem('rw_coins'),10);
+    if(localStorage.getItem('rw_secret'))unlockedSecret=localStorage.getItem('rw_secret')==='true';
+    if(localStorage.getItem('rw_chars'))ownedChars=JSON.parse(localStorage.getItem('rw_chars'));
+    if(localStorage.getItem('rw_weapon'))equippedWeapon=localStorage.getItem('rw_weapon');
+    if(localStorage.getItem('rw_skin'))selectedSkin=localStorage.getItem('rw_skin');
+    if(localStorage.getItem('rw_quests'))questsDone=JSON.parse(localStorage.getItem('rw_quests'));
+  }catch(e){}
 
-  try {
-    if (localStorage.getItem('rw_coins')) coins = parseInt(localStorage.getItem('rw_coins'), 10);
-    if (localStorage.getItem('rw_secret')) unlockedSecret = localStorage.getItem('rw_secret') === 'true';
-    if (localStorage.getItem('rw_chars')) ownedChars = JSON.parse(localStorage.getItem('rw_chars'));
-    if (localStorage.getItem('rw_weapon')) equippedWeapon = localStorage.getItem('rw_weapon');
-    if (localStorage.getItem('rw_skin')) selectedSkin = localStorage.getItem('rw_skin');
-    if (localStorage.getItem('rw_quests')) questsDone = JSON.parse(localStorage.getItem('rw_quests'));
-  } catch (e) {}
-
-  function updateWalletUI() {
-    document.getElementById('lobby-wallet').textContent = 'Coins: ' + coins;
-    document.getElementById('coin-count').textContent = coins;
-  }
-  updateWalletUI();
-
-  function saveProgress() {
-    try {
-      localStorage.setItem('rw_coins', String(coins));
-      localStorage.setItem('rw_secret', String(unlockedSecret));
-      localStorage.setItem('rw_chars', JSON.stringify(ownedChars));
-      localStorage.setItem('rw_weapon', equippedWeapon);
-      localStorage.setItem('rw_skin', selectedSkin);
-      localStorage.setItem('rw_quests', JSON.stringify(questsDone));
-    } catch (e) {}
-    updateWalletUI();
+  function updateUI(){document.getElementById('lobby-wallet').textContent='Coins: '+coins;document.getElementById('coin-count').textContent=coins;}
+  updateUI();
+  function save(){
+    try{localStorage.setItem('rw_coins',String(coins));localStorage.setItem('rw_secret',String(unlockedSecret));localStorage.setItem('rw_chars',JSON.stringify(ownedChars));localStorage.setItem('rw_weapon',equippedWeapon);localStorage.setItem('rw_skin',selectedSkin);localStorage.setItem('rw_quests',JSON.stringify(questsDone));}catch(e){}
+    updateUI();
   }
 
-  // RUN RABBIT RUN MUSIC BOX AUDIO ("Run rabbit, run rabbit, run, run, run...")
-  var musicOn = false;
-  var audioCtx = null;
-Use code with caution.
-var rabbitTimer = null;
-var rabbitStep = 0;
-var runRabbitNotes = new Array(
-// "Run rab-bit, run rab-bit, run, run, run!"
-{ f: 392.00, d: 280 }, { f: 329.63, d: 210 }, { f: 261.63, d: 280 },
-{ f: 392.00, d: 280 }, { f: 329.63, d: 210 }, { f: 261.63, d: 280 },
-{ f: 392.00, d: 260 }, { f: 440.00, d: 260 }, { f: 392.00, d: 520 },
-// "Don't give the farm-er his fun, fun, fun!"
-{ f: 349.23, d: 280 }, { f: 293.66, d: 210 }, { f: 246.94, d: 280 },
-{ f: 349.23, d: 280 }, { f: 293.66, d: 210 }, { f: 246.94, d: 280 },
-{ f: 349.23, d: 260 }, { f: 392.00, d: 260 }, { f: 329.63, d: 520 },
-// "He'll get by with-out his rab-bit pie..."
-{ f: 523.25, d: 280 }, { f: 493.88, d: 210 }, { f: 440.00, d: 280 },
-{ f: 392.00, d: 280 }, { f: 349.23, d: 210 }, { f: 329.63, d: 280 },
-{ f: 293.66, d: 260 }, { f: 329.63, d: 260 }, { f: 293.66, d: 520 },
-// "So run rab-bit, run rab-bit, run, run, run!"
-{ f: 392.00, d: 280 }, { f: 329.63, d: 210 }, { f: 261.63, d: 280 },
-{ f: 392.00, d: 280 }, { f: 329.63, d: 210 }, { f: 261.63, d: 280 },
-{ f: 329.63, d: 260 }, { f: 293.66, d: 260 }, { f: 261.63, d: 620 }
+  var musicOn=false,audioCtx=null,rabbitTimer=null,rabbitStep=0;
+  var notes=new Array(392,330,262,392,330,262,392,440,392,0,349,294,247,349,294,247,349,392,330,0,523,494,440,392,349,330,294,330,294,0,392,330,262,392,330,262,330,294,262,0);
+  function playNote(f,d){
+    try{
+      if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      if(f<=0)return;
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='sine';o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(f*0.99,audioCtx.currentTime+d/1000);
+      g.gain.setValueAtTime(0.16,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d/1000+0.14);
+      o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d/1000+0.15);
+    }catch(e){}
+  }
+  function stepRabbit(){if(!musicOn)return;playNote(notes[rabbitStep%notes.length],260);rabbitStep++;rabbitTimer=setTimeout(stepRabbit,300);}
+  function clickSfx(){playNote(180,70);}
+
+  var mBtn=document.getElementById('btn-music');
+  mBtn.onclick=function(){clickSfx();musicOn=!musicOn;mBtn.textContent=musicOn?'MUSIC: ON':'MUSIC: OFF';clearTimeout(rabbitTimer);if(musicOn){rabbitStep=0;stepRabbit();}};
+
+  function dialog(title,msg,btns,inp){
+    document.getElementById('modal-title').textContent=title;document.getElementById('modal-body').textContent=msg;
+    var el=document.getElementById('admin-input');el.style.display=inp?'block':'none';if(inp)el.value='';
+    var box=document.getElementById('modal-buttons');box.innerHTML='';
+    btns.forEach(function(b){var bt=document.createElement('button');bt.className='ui-btn';bt.textContent=b.t;bt.onclick=function(){clickSfx();b.f();};box.appendChild(bt);});
+    document.getElementById('modal').style.display='flex';
+  }
+  function closeDlg(){document.getElementById('modal').style.display='none';} 
+ function fs(){clickSfx();if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen().catch(function(){});}
+document.getElementById('btn-fullscreen').onclick=fs;document.getElementById('hud-fs-btn').onclick=fs;
+document.getElementById('btn-settings').onclick=function(){
+clickSfx();
+dialog('Settings & Admin Code','Enter Admin Code ("Luke and Grant") for hidden character & universal weapon for ANY skin:',new Array(
+{t:'Redeem',f:function(){
+if(document.getElementById('admin-input').value.trim().toLowerCase()==='luke and grant'){
+unlockedSecret=true;if(ownedChars.indexOf('Red Woods Guardian')===-1)ownedChars.push('Red Woods Guardian');
+equippedWeapon='Admin Soul Blade (Any Skin)';save();
+dialog('UNLOCKED!','Unlocked Red Woods Guardian & Admin Soul Blade for ANY skin!',new Array({t:'OK',f:closeDlg}),false);
+}else dialog('Wrong Code','Type: Luke and Grant',new Array({t:'Retry',f:closeDlg}),false);
+}},
+{t:'Close',f:closeDlg}
+),true);
+};
+document.getElementById('btn-shop').onclick=function(){
+clickSfx();
+var b=new Array(
+{t:'Hunter Pack (30c)',f:function(){if(coins>=30){coins-=30;if(ownedChars.indexOf('Hunter')===-1)ownedChars.push('Hunter');selectedSkin='Hunter';equippedWeapon='Bear Trap';save();closeDlg();}else dialog('Need 30 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}},
+{t:'Ranger Pack (40c)',f:function(){if(coins>=40){coins-=40;if(ownedChars.indexOf('Ranger')===-1)ownedChars.push('Ranger');selectedSkin='Ranger';equippedWeapon='Flare Gun';save();closeDlg();}else dialog('Need 40 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}}
 );
-function playMusicBoxNote(freq, dur) {
-try {
-if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-if (audioCtx.state === 'suspended') audioCtx.resume();
-var osc = audioCtx.createOscillator();
-var gain = audioCtx.createGain();
-osc.type = 'sine';
-osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-osc.frequency.linearRampToValueAtTime(freq * 0.99, audioCtx.currentTime + dur / 1000);
-gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur / 1000) + 0.14);
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start();
-osc.stop(audioCtx.currentTime + (dur / 1000) + 0.15);
-} catch (e) {}
-}
-function stepRunRabbit() {
-if (!musicOn) return;
-var note = runRabbitNotes[rabbitStep % runRabbitNotes.length];
-playMusicBoxNote(note.f, note.d);
-rabbitStep++;
-rabbitTimer = setTimeout(stepRunRabbit, note.d + 35);
-}
-function playClick() {
-try {
-if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-if (audioCtx.state === 'suspended') audioCtx.resume();
-var osc = audioCtx.createOscillator();
-var gain = audioCtx.createGain();
-osc.type = 'triangle';
-osc.frequency.setValueAtTime(190, audioCtx.currentTime);
-osc.frequency.exponentialRampToValueAtTime(55, audioCtx.currentTime + 0.08);
-gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start();
-osc.stop(audioCtx.currentTime + 0.08);
-} catch (e) {}
-}
-var musicBtn = document.getElementById('btn-music');
-musicBtn.onclick = function() {
-playClick();
-musicOn = !musicOn;
-musicBtn.textContent = musicOn ? 'MUSIC: ON' : 'MUSIC: OFF';
-if (musicOn) {
-clearTimeout(rabbitTimer);
-rabbitStep = 0;
-stepRunRabbit();
-} else {
-clearTimeout(rabbitTimer);
-}
+if(unlockedSecret)b.push({t:'Equip Admin Weapon',f:function(){equippedWeapon='Admin Soul Blade (Any Skin)';save();closeDlg();}});
+b.push({t:'Close',f:closeDlg});
+dialog('Shop (Coins: '+coins+')','Starter Packs:\n• Hunter Pack (30c): Bear Trap\n• Ranger Pack (40c): Flare Gun',b,false);
 };
-function openDialog(title, message, buttons, showInput) {
-document.getElementById('modal-title').textContent = title;
-document.getElementById('modal-body').textContent = message;
-var inputEl = document.getElementById('admin-input');
-inputEl.style.display = showInput ? 'block' : 'none';
-if (showInput) inputEl.value = '';
-var btnContainer = document.getElementById('modal-buttons');
-btnContainer.innerHTML = '';
-buttons.forEach(function(b) {
-var btn = document.createElement('button');
-btn.className = 'ui-btn';
-btn.textContent = b.label;
-btn.onclick = function() {
-playClick();
-b.action();
-};
-btnContainer.appendChild(btn);
+var catalog=new Array({n:'Jim',c:0,w:'Flashlight'},{n:'Luke',c:25,w:'Lantern'},{n:'Grant',c:25,w:'Axe'},{n:'Shadow Walker',c:60,w:'Stealth Cloak'});
+function openChars(){
+var b=new Array();
+catalog.forEach(function(c){
+var own=ownedChars.indexOf(c.n)!==-1;
+b.push({t:own?'Equip '+c.n:'Buy '+c.n+' ('+c.c+'c)',f:function(){
+if(own){selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
+else if(coins>=c.c){coins-=c.c;ownedChars.push(c.n);selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
+else dialog('Not Enough Coins','Need '+c.c+' coins!',new Array({t:'OK',f:openChars}),false);
+}});
 });
-document.getElementById('modal').style.display = 'flex';
+if(unlockedSecret)b.push({t:'Equip Guardian (Secret)',f:function(){selectedSkin='Red Woods Guardian';equippedWeapon='Admin Soul Blade (Any Skin)';save();openChars();}});
+b.push({t:'Close',f:closeDlg});
+dialog('Characters (Coins: '+coins+')','Skin: '+selectedSkin+' | Weapon: '+equippedWeapon+'\nOwned: '+ownedChars.join(', '),b,false);
 }
-function closeDialog() { document.getElementById('modal').style.display = 'none'; }
-function toggleFS() {
-playClick();
-if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function() {});
-else document.exitFullscreen().catch(function() {});
-}
-document.getElementById('btn-fullscreen').onclick = toggleFS;
-document.getElementById('hud-fs-btn').onclick = toggleFS;
-document.getElementById('btn-settings').onclick = function() {
-playClick();
-openDialog(
-'Settings & Admin Code',
-'Enter the Admin Code ("Luke and Grant") to unlock the hidden character AND a universal weapon you can add to ANY skin!',
-new Array(
-{
-label: 'Redeem Code',
-action: function() {
-var code = document.getElementById('admin-input').value.trim().toLowerCase();
-if (code === 'luke and grant') {
-unlockedSecret = true;
-if (ownedChars.indexOf('Red Woods Guardian') === -1) ownedChars.push('Red Woods Guardian');
-equippedWeapon = 'Admin Soul Blade (Any Skin)';
-saveProgress();
-openDialog(
-'ADMIN CODE UNLOCKED!',
-'Unlocked hidden character: Red Woods Guardian!\nUnlocked universal weapon: Admin Soul Blade (usable on ANY skin)!',
-new Array({ label: 'Awesome!', action: closeDialog }),
-false
-);
-} else {
-openDialog('Invalid Code', 'Hint: Type Luke and Grant', new Array({ label: 'Try Again', action: closeDialog }), false);
-}
-}
-},
-{ label: 'Close', action: closeDialog }
-),
-true
-);
+document.getElementById('btn-chars').onclick=function(){clickSfx();openChars();};
+document.getElementById('btn-quests').onclick=function(){
+clickSfx();
+var txt=(questsDone.crouch?'[DONE] ':'[OPEN] ')+'Crouch (C) past The Listener (+25c)\n'+(questsDone.hide?'[DONE] ':'[OPEN] ')+'Hide in bush or climb tree (E) (+25c)\n'+(questsDone.cp?'[DONE] ':'[OPEN] ')+'Beat Floor 1 (+50c)\n'+(questsDone.sudie?'[DONE] ':'[OPEN] ')+'Survive Sudie Halls (+60c)';
+dialog('Play Story Quests',txt,new Array({t:'Close',f:closeDlg}),false);
 };
-document.getElementById('btn-shop').onclick = function() {
-playClick();
-var btns = new Array(
-{
-label: 'Hunter Pack (30 Coins)',
-action: function() {
-if (coins >= 30) {
-coins -= 30;
-if (ownedChars.indexOf('Hunter') === -1) ownedChars.push('Hunter');
-selectedSkin = 'Hunter'; equippedWeapon = 'Bear Trap'; saveProgress();
-openDialog('Pack Unlocked!', 'Unlocked Hunter Skin + Bear Trap starter weapon!', new Array({ label: 'OK', action: closeDialog }), false);
-} else {
-openDialog('Not Enough Coins', 'Complete floors or quests to earn more coins!', new Array({ label: 'OK', action: closeDialog }), false);
-}
-}
-},
-{
-label: 'Ranger Pack (40 Coins)',
-action: function() {
-if (coins >= 40) {
-coins -= 40;
-if (ownedChars.indexOf('Ranger') === -1) ownedChars.push('Ranger');
-selectedSkin = 'Ranger'; equippedWeapon = 'Flare Gun'; saveProgress();
-openDialog('Pack Unlocked!', 'Unlocked Ranger Skin + Flare Gun starter weapon!', new Array({ label: 'OK', action: closeDialog }), false);
-} else {
-openDialog('Not Enough Coins', 'Complete floors or quests to earn more coins!', new Array({ label: 'OK', action: closeDialog }), false);
-}
-}
-}
+var slide=0,slides=new Array(
+{s:'pizza',t:'On a dark night, Jim wanted pizza at The Pizza Place... but something felt off. Everybody inside was smiling like their life depended on it.'},
+{s:'portal',t:'One moment Jim was eating pizza—the next, a glowing portal opened beneath him and he fell straight through!'},
+{s:'sign',t:'Jim landed beside a sign: "Welcome to The Red Woods." A stranger acted like a friend... (Watch out—they are a Skinwalker!)'},
+{s:'tut',t:'Luke & Grant: "Use W/S to walk, A/D or Arrows to turn, C to crouch quietly past The Listener, E to hide/climb trees, and NEVER look away from Steve!"'}
 );
-if (unlockedSecret) {
-btns.push({
-label: 'Add Admin Weapon to ' + selectedSkin,
-action: function() {
-equippedWeapon = 'Admin Soul Blade (Any Skin)'; saveProgress();
-openDialog('Weapon Attached!', 'Added Admin Soul Blade to ' + selectedSkin + '!', new Array({ label: 'OK', action: closeDialog }), false);
+function showSlide(i){
+slide=i;var c=document.getElementById('cutscene-art'),cx=c.getContext('2d');
+cx.fillStyle='#1f0303';cx.fillRect(0,0,680,300);cx.fillStyle='#fd7';cx.font='bold 24px Georgia';cx.textAlign='center';
+if(slides[i].s==='pizza'){cx.fillText('THE PIZZA PLACE — CREEPY SMILES',340,150);}
+else if(slides[i].s==='portal'){cx.strokeStyle='#f03';cx.lineWidth=6;cx.beginPath();cx.arc(340,150,80,0,Math.PI*2);cx.stroke();cx.fillText('FALLING THROUGH THE PORTAL',340,155);}
+else if(slides[i].s==='sign'){cx.fillText('SIGN: "Welcome to The Red Woods"',340,150);}
+else{cx.fillText('LUKE & GRANT TUTORIAL',340,150);}
+document.getElementById('cutscene-text').textContent=slides[i].t;
+document.getElementById('cutscene-next').textContent=i===3?'Start Floor 1':'Next';
 }
+document.getElementById('btn-play').onclick=function(){clickSfx();document.getElementById('title-screen').style.display='none';document.getElementById('cutscene-screen').style.display='flex';showSlide(0);};
+document.getElementById('cutscene-next').onclick=function(){clickSfx();if(slide<3)showSlide(slide+1);else{document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);}};
+document.getElementById('cutscene-skip').onclick=function(){clickSfx();document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);};
+document.getElementById('btn-sudie').onclick=function(){
+clickSfx();
+dialog('SUDIE L. WILLIAMS TAG','Survive The Mother & her Children in the school hallways and classrooms for 45 seconds! (+60c)',new Array({t:'Enter Sudie Halls',f:function(){closeDlg();startLvl('sudie',1);}},{t:'Back',f:closeDlg}),false);
+};
+var paused=false,active=false,mode='story',floor=1;
+function pauseGame(){
+if(!active)return;clickSfx();paused=true;
+dialog('PAUSED','Mode: '+(mode==='sudie'?'Sudie Halls':'Floor '+floor),new Array({t:'Resume',f:function(){paused=false;closeDlg();}},{t:'Restart',f:function(){closeDlg();startLvl(mode,floor);}},{t:'Main Menu',f:toMenu}),false);
+}
+document.getElementById('pause-btn').onclick=pauseGame;
+document.getElementById('hud-restart-btn').onclick=function(){clickSfx();startLvl(mode,floor);};
+function toMenu(){paused=false;active=false;closeDlg();document.getElementById('hud').style.display='none';document.getElementById('game-canvas').style.display='none';document.getElementById('title-screen').style.display='flex';updateUI();}
+var cv=document.getElementById('game-canvas'),cx=cv.getContext('2d'),keys={},pl={x:0,z:0,a:0,c:false,t:false,b:false},ents=new Array(),cps=0,totCp=3,sTime=45,stun=0,swTurn=false;
+document.addEventListener('keydown',function(e){
+keys[e.code]=true;if(!active)return;
+if(e.code==='KeyP'||e.code==='Escape')pauseGame();
+if(e.code==='KeyC')pl.c=!pl.c;
+if(e.code==='KeyE'){
+var nt=ents.some(function(o){return o.tp==='tree'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
+var nb=ents.some(function(o){return o.tp==='bush'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
+if(nt){pl.t=!pl.t;pl.b=false;}else if(nb){pl.b=!pl.b;pl.t=false;}else{pl.t=false;pl.b=false;}
+if((pl.t||pl.b)&&!questsDone.hide){questsDone.hide=true;coins+=25;save();document.getElementById('story-banner').textContent='QUEST COMPLETE: Hide/Climb (+25c)!';}
+}
+if(e.code==='KeyF'){clickSfx();stun=180;document.getElementById('story-banner').textContent='Used '+equippedWeapon+'! Monsters stunned!';}
 });
+document.addEventListener('keyup',function(e){keys[e.code]=false;});
+function startLvl(m,fl){
+mode=m;floor=fl;
+document.getElementById('title-screen').style.display='none';cv.style.display='block';document.getElementById('hud').style.display='block';
+document.getElementById('skin-label').textContent=selectedSkin;document.getElementById('weapon-name').textContent=equippedWeapon;updateUI();
+pl={x:0,z:0,a:0,c:false,t:false,b:false};cps=0;sTime=45;stun=0;swTurn=false;ents=new Array();
+if(m==='sudie'){
+document.getElementById('level-label').textContent='SUDIE L. WILLIAMS TAG';
+for(var z=6;z<=54;z+=8){
+ents.push({tp:'wall',x:-5.5,z:z,col:'#2b2222',w:1.5,h:1.2},{tp:'wall',x:5.5,z:z,col:'#2b2222',w:1.5,h:1.2});
+ents.push({tp:'door',nm:'ROOM '+(100+z),x:-4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95},{tp:'door',nm:'ROOM '+(200+z),x:4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95});
+if(z%16===6)ents.push({tp:'ban',nm:'SUDIE L. WILLIAMS TAG',x:0,z:z+4,col:'#800',w:3.4,h:0.35});
+ents.push({tp:'bush',x:-3.2,z:z+1,col:'#1a3a2a',w:1.5,h:0.5});
 }
-btns.push({ label: 'Close', action: closeDialog });
-openDialog(
-'Lobby Shop (Coins: ' + coins + ')',
-'Starter Character Packs:\n- Hunter Pack (30 Coins): Starts with Bear Trap\n- Ranger Pack (40 Coins): Starts with Flare Gun',
-btns,
-false
-);
-};
-var charCatalog = new Array(
-{ name: 'Jim', cost: 0, weapon: 'Flashlight' },
-{ name: 'Luke', cost: 25, weapon: 'Tutorial Lantern' },
-{ name: 'Grant', cost: 25, weapon: 'Woodland Axe' },
-{ name: 'Shadow Walker', cost: 60, weapon: 'Stealth Cloak' }
-);
-function openCharsMenu() {
-var btns = new Array();
-charCatalog.forEach(function(c) {
-var isOwned = ownedChars.indexOf(c.name) !== -1;
-btns.push({
-label: isOwned ? ('Equip ' + c.name) : ('Buy ' + c.name + ' (' + c.cost + ' Coins)'),
-action: function() {
-if (isOwned) {
-selectedSkin = c.name;
-if (!unlockedSecret) equippedWeapon = c.weapon;
-saveProgress();
-openCharsMenu();
-} else if (coins >= c.cost) {
-coins -= c.cost;
-ownedChars.push(c.name);
-selectedSkin = c.name;
-if (!unlockedSecret) equippedWeapon = c.weapon;
-saveProgress();
-openCharsMenu();
-} else {
-openDialog('Not Enough Coins', 'You need ' + c.cost + ' coins to unlock ' + c.name + '!', new Array({ label: 'OK', action: openCharsMenu }), false);
+ents.push({tp:'mother',nm:'THE MOTHER',x:0,z:32,col:'#590026',w:2.5,h:0.85});
+for(var ch=0;ch<4;ch++)ents.push({tp:'child',nm:'MOTHERS CHILD',x:-3+ch2,z:22+ch3,col:'#914',w:0.8,h:0.4});
+document.getElementById('story-banner').textContent='SUDIE L. WILLIAMS TAG: Survive The Mother & her Children until sunrise!';
+}else{
+document.getElementById('level-label').textContent='Floor '+fl+'/3';totCp=2+fl;
+document.getElementById('cp-count').textContent='0/'+totCp+' Checkpoints';
+for(var i=0;i<40;i++){
+var tx=(Math.random()-0.5)70,tz=(Math.random()-0.5)70;if(Math.hypot(tx,tz)<5)continue;
+ents.push({tp:'tree',x:tx,z:tz,col:'#2b0505',w:1.4,h:1});
+if(i%2===0)ents.push({tp:'bush',x:tx+2.2,z:tz,col:'#0d3b0d',w:1.8,h:0.45});
 }
+for(var k=0;k<totCp;k++)ents.push({tp:'cp',x:(k%2===0?1:-1)(k8),z:14+k11,col:'#fa0',w:0.8,h:0.6,act:true});
+if(fl===1){
+ents.push({tp:'steve',nm:'STEVE',x:7,z:12,col:'#7a4928',w:0.9,h:0.45},{tp:'list',nm:'THE LISTENER',x:-9,z:16,col:'#999',w:0.7,h:0.95},{tp:'sw',nm:'FRIEND?',x:-3,z:6,col:'#2b5',w:0.9,h:0.75});
+}else if(fl===2){
+ents.push({tp:'mimic',nm:'THE MIMIC',x:10,z:18,col:'#27c',w:0.9,h:0.75,tw:false},{tp:'list',nm:'THE LISTENER',x:8,z:26,col:'#999',w:0.7,h:0.95});
+for(var cr=0;cr<3;cr++)ents.push({tp:'crawl',nm:'CRAWLER',x:-6+cr3,z:20,col:'#c22',w:0.7,h:0.3});
+}else{
+ents.push({tp:'mother',nm:'THE MOTHER',x:0,z:26,col:'#590026',w:2.5,h:0.85},{tp:'steve',nm:'STEVE',x:-9,z:18,col:'#7a4928',w:0.9,h:0.45},{tp:'mimic',nm:'THE MIMIC',x:11,z:22,col:'#27c',w:0.9,h:0.75,tw:false});
 }
-});
-});
-if (unlockedSecret) {
-btns.push({
-label: 'Equip Red Woods Guardian (Secret)',
-action: function() {
-selectedSkin = 'Red Woods Guardian';
-equippedWeapon = 'Admin Soul Blade (Any Skin)';
-saveProgress();
-openCharsMenu();
+document.getElementById('story-banner').textContent='Floor '+fl+': Reach all '+totCp+' glowing Checkpoints!';
 }
-});
+active=true;paused=false;lastT=performance.now();requestAnimationFrame(loop);
 }
-btns.push({ label: 'Close', action: closeDialog });
-openDialog(
-'Characters (Coins: ' + coins + ')',
-'Selected Skin: ' + selectedSkin + '\nEquipped Weapon: ' + equippedWeapon +
-'\nOwned: ' + ownedChars.join(', '),
-btns,
-false
-);
+var lastT=performance.now();
+function loop(now){
+if(!active)return;requestAnimationFrame(loop);
+var dt=(now-lastT)/1000;lastT=now;if(paused)return;
+cv.width=window.innerWidth;cv.height=window.innerHeight;if(stun>0)stun--;
+if(keys['ArrowLeft']||keys['KeyA'])pl.a-=0.045;
+if(keys['ArrowRight']||keys['KeyD'])pl.a+=0.045;
+var mv=false,sp=pl.c?0.06:0.145;
+if(keys['KeyW']||keys['ArrowUp']){pl.x+=Math.sin(pl.a)*sp;pl.z+=Math.cos(pl.a)*sp;pl.t=false;pl.b=false;mv=true;}
+if(keys['KeyS']||keys['ArrowDown']){pl.x-=Math.sin(pl.a)*sp;pl.z-=Math.cos(pl.a)*sp;pl.t=false;pl.b=false;mv=true;}
+document.getElementById('player-state').textContent=pl.t?'In Tree':pl.b?'Hidden':pl.c?'Crouching':'Walking';
+if(mode==='sudie'){
+sTime-=dt;document.getElementById('cp-count').textContent=Math.max(0,Math.ceil(sTime))+'s left';
+if(sTime<=0){paused=true;coins+=60;questsDone.sudie=true;save();dialog('SUNRISE!','Survived Sudie L. Williams TAG! (+60c)',new Array({t:'Lobby',f:toMenu}),false);return;}
 }
-document.getElementById('btn-chars').onclick = function() {
-playClick();
-openCharsMenu();
-};
-document.getElementById('btn-quests').onclick = function() {
-playClick();
-var list =
-(questsDone.crouch ? '[COMPLETED] ' : '[IN PROGRESS] ') + 'Silent Survivor: Crouch (C) past The Listener in Play Story (+25 Coins)\n' +
-(questsDone.hide ? '[COMPLETED] ' : '[IN PROGRESS] ') + 'Forest Climber: Hide in a bush or climb a tree (E) in Play Story (+25 Coins)\n' +
-(questsDone.cp ? '[COMPLETED] ' : '[IN PROGRESS] ') + 'Floor Conqueror: Beat Floor 1 in Play Story (+50 Coins)\n' +
-(questsDone.sudie ? '[COMPLETED] ' : '[IN PROGRESS] ') + 'Sudie Halls Survivor: Survive Sudie Before Sunrise (+60 Coins)';
-openDialog('Play Story Quests', list, new Array({ label: 'Close', action: closeDialog }), false);
-};
-var cutsceneSlide = 0;
-var slides = new Array(
-{
-scene: 'pizza',
-text: 'On a dark night, Jim wanted to have some pizza at a place called The Pizza Place... but something felt really off. Everybody inside was smiling like their life depended on it.'
-},
-{
-scene: 'portal',
-text: 'Then it happened. One moment Jim was eating pizza—the next, a glowing crimson portal opened beneath him and he fell straight through!'
-},
-{
-scene: 'sign',
-text: 'Jim landed in a dark red forest beside a wooden sign: "Welcome to The Red Woods." A stranger walked up acting like a friend... (Watch out—they are actually a Skinwalker!)'
-},
-{
-scene: 'tutorial',
-text: 'Luke & Grant run over: "Quick, Jim! Use W/S to walk, A/D or Arrows to turn, C to crouch quietly past The Listener, E to hide in bushes or climb trees, and NEVER look away from Steve!"'
-}
-);
-function drawCutsceneArt(type) {
-var c = document.getElementById('cutscene-art');
-var cx = c.getContext('2d');
-cx.clearRect(0, 0, c.width, c.height);
-if (type === 'pizza') {
-cx.fillStyle = '#241008'; cx.fillRect(0, 0, 680, 320);
-cx.fillStyle = '#aa2200'; cx.fillRect(220, 20, 240, 45);
-cx.fillStyle = '#ffdd55'; cx.font = 'bold 22px Georgia'; cx.textAlign = 'center';
-cx.fillText('THE PIZZA PLACE', 340, 50);
-cx.fillStyle = '#5c2c16'; cx.fillRect(260, 210, 160, 90);
-cx.fillStyle = '#ffaa22'; cx.beginPath(); cx.arc(340, 210, 38, 0, Math.PI * 2); cx.fill();
-var peopleX = new Array(130, 550);
-for (var p = 0; p < peopleX.length; p++) {
-var px = peopleX[p];
-cx.fillStyle = '#e0b090'; cx.beginPath(); cx.arc(px, 140, 32, 0, Math.PI * 2); cx.fill();
-cx.fillStyle = '#000'; cx.fillRect(px - 14, 130, 7, 7); cx.fillRect(px + 7, 130, 7, 7);
-cx.strokeStyle = '#000'; cx.lineWidth = 3;
-cx.beginPath(); cx.arc(px, 145, 18, 0.1 * Math.PI, 0.9 * Math.PI); cx.stroke();
-}
-} else if (type === 'portal') {
-cx.fillStyle = '#090000'; cx.fillRect(0, 0, 680, 320);
-for (var r = 130; r > 15; r -= 22) {
-cx.strokeStyle = r % 44 === 0 ? '#ff0033' : '#8800ff';
-cx.lineWidth = 8;
-cx.beginPath(); cx.arc(340, 160, r, 0, Math.PI * 2); cx.stroke();
-}
-cx.fillStyle = '#ffdddd'; cx.font = 'bold 20px Georgia'; cx.textAlign = 'center';
-cx.fillText('JIM FALLS INTO THE PORTAL...', 340, 166);
-} else if (type === 'sign') {
-cx.fillStyle = '#290000'; cx.fillRect(0, 0, 680, 320);
-cx.fillStyle = '#4a2511'; cx.fillRect(330, 150, 20, 150);
-cx.fillStyle = '#6b3719'; cx.fillRect(190, 90, 300, 80);
-cx.strokeStyle = '#ff3333'; cx.lineWidth = 3; cx.strokeRect(190, 90, 300, 80);
-cx.fillStyle = '#ffdddd'; cx.font = 'bold 20px Georgia'; cx.textAlign = 'center';
-cx.fillText('Welcome to The Red Woods', 340, 136);
-} else {
-cx.fillStyle = '#1f0202'; cx.fillRect(0, 0, 680, 320);
-cx.fillStyle = '#2277cc'; cx.fillRect(210, 110, 60, 130);
-cx.fillStyle = '#22aa55'; cx.fillRect(410, 110, 60, 130);
-cx.fillStyle = '#ffffff'; cx.font = 'bold 18px Georgia'; cx.textAlign = 'center';
-cx.fillText('LUKE', 240, 98);
-cx.fillText('GRANT', 440, 98);
-}
-}
-function showCutsceneSlide(idx) {
-cutsceneSlide = idx;
-drawCutsceneArt(slides[idx].scene);
-document.getElementById('cutscene-text').textContent = slides[idx].text;
-document.getElementById('cutscene-next').textContent = (idx === slides.length - 1) ? 'Start Floor 1' : 'Next';
-}
-document.getElementById('btn-play').onclick = function() {
-playClick();
-document.getElementById('title-screen').style.display = 'none';
-document.getElementById('cutscene-screen').style.display = 'flex';
-showCutsceneSlide(0);
-};
-document.getElementById('cutscene-next').onclick = function() {
-playClick();
-if (cutsceneSlide < slides.length - 1) {
-showCutsceneSlide(cutsceneSlide + 1);
-} else {
-document.getElementById('cutscene-screen').style.display = 'none';
-startLevel('story', 1);
-}
-};
-document.getElementById('cutscene-skip').onclick = function() {
-playClick();
-document.getElementById('cutscene-screen').style.display = 'none';
-startLevel('story', 1);
-};
-document.getElementById('btn-sudie').onclick = function() {
-playClick();
-openDialog(
-'SUDIE L. WILLIAMS TAG - Sudie Before Sunrise',
-'Enter the haunted hallways and classrooms of Sudie L. Williams TAG! Survive against The Mother and her Children until sunrise (45 seconds) to earn +60 Coins.',
-new Array(
-{ label: 'Enter Sudie Halls', action: function() { closeDialog(); startLevel('sudie', 1); } },
-{ label: 'Back', action: closeDialog }
-),
-false
-);
-};
-var isPaused = false, gameActive = false, currentMode = 'story', currentFloor = 1;
-function openPause() {
-if (!gameActive) return;
-playClick();
-isPaused = true;
-openDialog(
-'GAME PAUSED',
-'Floor/Mode: ' + (currentMode === 'sudie' ? 'Sudie Halls' : 'Floor ' + currentFloor),
-new Array(
-{ label: 'Resume', action: function() { isPaused = false; closeDialog(); } },
-{ label: 'Restart', action: function() { closeDialog(); startLevel(currentMode, currentFloor); } },
-{ label: 'Main Menu', action: returnMainMenu }
-),
-false
-);
-}
-document.getElementById('pause-btn').onclick = openPause;
-document.getElementById('hud-restart-btn').onclick = function() {
-playClick();
-startLevel(currentMode, currentFloor);
-};
-function returnMainMenu() {
-isPaused = false; gameActive = false; closeDialog();
-document.getElementById('hud').style.display = 'none';
-document.getElementById('game-canvas').style.display = 'none';
-document.getElementById('title-screen').style.display = 'flex';
-updateWalletUI();
-}
-var canvas = document.getElementById('game-canvas');
-var ctx = canvas.getContext('2d');
-var keys = {};
-var player = { x: 0, z: 0, angle: 0, crouch: false, inTree: false, inBush: false };
-var entities = new Array();
-var checkpointsReached = 0;
-var totalCheckpoints = 3;
-var sudieTimer = 45;
-var stunTimer = 0;
-var skinwalkerTurned = false;
-document.addEventListener('keydown', function(e) {
-keys[e.code] = true;
-if (!gameActive) return;
-if (e.code === 'KeyP' || e.code === 'Escape') openPause();
-if (e.code === 'KeyC') player.crouch = !player.crouch;
-if (e.code === 'KeyE') {
-var nearTree = entities.some(function(o) { return o.type === 'tree' && Math.hypot(o.x - player.x, o.z - player.z) < 2.6; });
-var nearBush = entities.some(function(o) { return o.type === 'bush' && Math.hypot(o.x - player.x, o.z - player.z) < 2.6; });
-if (nearTree) { player.inTree = !player.inTree; player.inBush = false; }
-else if (nearBush) { player.inBush = !player.inBush; player.inTree = false; }
-else { player.inTree = false; player.inBush = false; }
-if ((player.inTree || player.inBush) && !questsDone.hide) {
-questsDone.hide = true;
-coins += 25;
-saveProgress();
-document.getElementById('story-banner').textContent = 'QUEST COMPLETE: Forest Climber (+25 Coins)!';
-}
-}
-if (e.code === 'KeyF') {
-playClick();
-stunTimer = 180;
-document.getElementById('story-banner').textContent = 'Used ' + equippedWeapon + '! Monsters stunned for 3 seconds!';
-}
-});
-document.addEventListener('keyup', function(e) { keys[e.code] = false; });
-function startLevel(mode, floorNum) {
-currentMode = mode;
-currentFloor = floorNum;
-document.getElementById('title-screen').style.display = 'none';
-canvas.style.display = 'block';
-document.getElementById('hud').style.display = 'block';
-document.getElementById('skin-label').textContent = selectedSkin;
-document.getElementById('weapon-name').textContent = equippedWeapon;
-updateWalletUI();
-player = { x: 0, z: 0, angle: 0, crouch: false, inTree: false, inBush: false };
-checkpointsReached = 0;
-sudieTimer = 45;
-stunTimer = 0;
-skinwalkerTurned = false;
-entities = new Array();
-if (mode === 'sudie') {
-document.getElementById('level-label').textContent = 'SUDIE L. WILLIAMS TAG Halls';
-document.getElementById('cp-count').textContent = '45s left';
-for (var z = 6; z <= 54; z += 8) {
-entities.push({ type: 'wall', x: -5.5, z: z, color: '#2b2222', w: 1.5, h: 1.2 });
-entities.push({ type: 'wall', x: 5.5, z: z, color: '#2b2222', w: 1.5, h: 1.2 });
-entities.push({ type: 'door', name: 'CLASSROOM ' + (100 + z), x: -4.6, z: z + 3, color: '#5c3317', w: 1.2, h: 0.95 });
-entities.push({ type: 'door', name: 'CLASSROOM ' + (200 + z), x: 4.6, z: z + 3, color: '#5c3317', w: 1.2, h: 0.95 });
-if (z % 16 === 6) {
-entities.push({ type: 'banner', name: 'SUDIE L. WILLIAMS TAG', x: 0, z: z + 4, color: '#880000', w: 3.4, h: 0.35 });
-}
-entities.push({ type: 'bush', x: -3.2, z: z + 1, color: '#1a3a2a', w: 1.5, h: 0.5 });
-}
-entities.push({ type: 'mother', name: 'THE MOTHER', x: 0, z: 32, color: '#590026', w: 2.5, h: 0.85 });
-for (var ch = 0; ch < 4; ch++) {
-entities.push({ type: 'child', name: 'MOTHERS CHILD', x: -3 + ch * 2, z: 22 + ch * 3, color: '#991144', w: 0.8, h: 0.4 });
-}
-document.getElementById('story-banner').textContent = 'SUDIE L. WILLIAMS TAG: Escape The Mother & her Children through the classrooms until sunrise!';
-} else {
-document.getElementById('level-label').textContent = 'Floor ' + floorNum + ' / 3';
-totalCheckpoints = 2 + floorNum;
-document.getElementById('cp-count').textContent = '0/' + totalCheckpoints + ' Checkpoints';
-for (var i = 0; i < 45; i++) {
-var tx = (Math.random() - 0.5) * 75;
-var tz = (Math.random() - 0.5) * 75;
-if (Math.hypot(tx, tz) < 5) continue;
-entities.push({ type: 'tree', x: tx, z: tz, color: '#2b0505', w: 1.4, h: 1.0 });
-if (i % 2 === 0) entities.push({ type: 'bush', x: tx + 2.2, z: tz, color: '#0d3b0d', w: 1.8, h: 0.45 });
-}
-for (var cpIdx = 0; cpIdx < totalCheckpoints; cpIdx++) {
-var cx = (cpIdx % 2 === 0 ? 1 : -1) * (cpIdx * 8);
-var cz = 14 + cpIdx * 11;
-entities.push({ type: 'cp', x: cx, z: cz, color: '#ffaa00', w: 0.8, h: 0.6, active: true });
-}
-if (floorNum === 1) {
-entities.push({ type: 'steve', name: 'STEVE', x: 7, z: 12, color: '#7a4928', w: 0.9, h: 0.45 });
-entities.push({ type: 'listener', name: 'THE LISTENER', x: -9, z: 16, color: '#999999', w: 0.7, h: 0.95 });
-entities.push({ type: 'skinwalker', name: 'FRIEND?', x: -3, z: 6, color: '#22bb55', w: 0.9, h: 0.75 });
-document.getElementById('story-banner').textContent = 'Floor 1: Watch out for Steve, The Listener, and your "Friend" (Skinwalker)!';
-} else if (floorNum === 2) {
-entities.push({ type: 'mimic', name: 'THE MIMIC', x: 10, z: 18, color: '#2277cc', w: 0.9, h: 0.75, tweaking: false });
-for (var cr = 0; cr < 3; cr++) {
-entities.push({ type: 'crawler', name: 'CRAWLER', x: -6 + cr * 3, z: 20, color: '#cc2222', w: 0.7, h: 0.3 });
-}
-entities.push({ type: 'listener', name: 'THE LISTENER', x: 8, z: 26, color: '#999999', w: 0.7, h: 0.95 });
-document.getElementById('story-banner').textContent = 'Floor 2: Packs of Crawlers and The Mimic are hunting you!';
-} else {
-entities.push({ type: 'mother', name: 'THE MOTHER', x: 0, z: 26, color: '#590026', w: 2.5, h: 0.85 });
-entities.push({ type: 'steve', name: 'STEVE', x: -9, z: 18, color: '#7a4928', w: 0.9, h: 0.45 });
-entities.push({ type: 'mimic', name: 'THE MIMIC', x: 11, z: 22, color: '#2277cc', w: 0.9, h: 0.75, tweaking: false });
-document.getElementById('story-banner').textContent = 'Floor 3 (Final Floor): Survive The Mother, Steve, and The Mimic!';
-}
-}
-gameActive = true;
-isPaused = false;
-lastTime = performance.now();
-requestAnimationFrame(gameLoop);
-}
-var lastTime = performance.now();
-function gameLoop(now) {
-if (!gameActive) return;
-requestAnimationFrame(gameLoop);
-var dt = (now - lastTime) / 1000;
-lastTime = now;
-if (isPaused) return;
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-if (stunTimer > 0) stunTimer--;
-if (keys['ArrowLeft'] || keys['KeyA']) player.angle -= 0.045;
-if (keys['ArrowRight'] || keys['KeyD']) player.angle += 0.045;
-var moving = false;
-var speed = player.crouch ? 0.06 : 0.145;
-if (keys['KeyW'] || keys['ArrowUp']) {
-player.x += Math.sin(player.angle) * speed;
-player.z += Math.cos(player.angle) * speed;
-player.inTree = false; player.inBush = false; moving = true;
-}
-if (keys['KeyS'] || keys['ArrowDown']) {
-player.x -= Math.sin(player.angle) * speed;
-player.z -= Math.cos(player.angle) * speed;
-player.inTree = false; player.inBush = false; moving = true;
-}
-document.getElementById('player-state').textContent =
-player.inTree ? 'Up in Tree (Safe)' :
-player.inBush ? 'Hidden (Safe)' :
-player.crouch ? 'Crouching (Silent)' : 'Walking';
-if (currentMode === 'sudie') {
-sudieTimer -= dt;
-document.getElementById('cp-count').textContent = Math.max(0, Math.ceil(sudieTimer)) + 's left';
-if (sudieTimer <= 0) {
-isPaused = true;
-coins += 60;
-questsDone.sudie = true;
-saveProgress();
-openDialog(
-'SUNRISE AT SUDIE L. WILLIAMS TAG!',
-'You survived The Mother and her Children! (+60 Coins)',
-new Array({ label: 'Back to Lobby', action: returnMainMenu }),
-false
-);
+for(var i=0;i<ents.length;i++){
+var e=ents[i],dx=pl.x-e.x,dz=pl.z-e.z,d=Math.hypot(dx,dz);
+if(e.tp==='cp'&&e.act&&d<2.2){
+e.act=false;e.col='#320';cps++;coins+=15;save();
+document.getElementById('cp-count').textContent=cps+'/'+totCp+' Checkpoints';
+if(cps>=totCp){
+paused=true;var rew=floor*40;coins+=rew;if(floor===1)questsDone.cp=true;save();
+if(floor<3)dialog('FLOOR '+floor+' CLEARED!','Earned +'+rew+' Coins!',new Array({t:'Floor '+(floor+1),f:function(){closeDlg();startLvl('story',floor+1);}},{t:'Lobby',f:toMenu}),false);
+else dialog('YOU ESCAPED!','Beat all 3 Floors! (+'+rew+'c)',new Array({t:'Lobby',f:toMenu}),false);
 return;
 }
 }
-for (var i = 0; i < entities.length; i++) {
-var e = entities[i];
-var dx = player.x - e.x;
-var dz = player.z - e.z;
-var dist = Math.hypot(dx, dz);
-if (e.type === 'cp' && e.active && dist < 2.2) {
-e.active = false; e.color = '#332200';
-checkpointsReached++;
-coins += 15;
-saveProgress();
-document.getElementById('cp-count').textContent = checkpointsReached + '/' + totalCheckpoints + ' Checkpoints';
-document.getElementById('story-banner').textContent = 'Checkpoint Reached! (+15 Coins)';
-if (checkpointsReached >= totalCheckpoints) {
-isPaused = true;
-var floorReward = currentFloor * 40;
-coins += floorReward;
-if (currentFloor === 1) questsDone.cp = true;
-saveProgress();
-if (currentFloor < 3) {
-var nextF = currentFloor + 1;
-openDialog(
-'FLOOR ' + currentFloor + ' COMPLETE!',
-'You cleared Floor ' + currentFloor + ' and earned +' + floorReward + ' Coins! Ready for Floor ' + nextF + '?',
-new Array(
-{ label: 'Enter Floor ' + nextF, action: function() { closeDialog(); startLevel('story', nextF); } },
-{ label: 'Lobby', action: returnMainMenu }
-),
-false
-);
-} else {
-openDialog(
-'ALL FLOORS COMPLETE!',
-'Jim escaped The Red Woods and earned +' + floorReward + ' Coins!',
-new Array({ label: 'Back to Lobby', action: returnMainMenu }),
-false
-);
-}
-return;
+if(stun===0&&!pl.b){
+if(e.tp==='steve'){var ang=Math.atan2(e.x-pl.x,e.z-pl.z),df=Math.abs(Math.atan2(Math.sin(ang-pl.a),Math.cos(ang-pl.a)));if(df>0.65&&d>1.2){e.x+=(dx/d)*0.06;e.z+=(dz/d)*0.06;}}
+if(e.tp==='list'){if(d<8&&pl.c&&!questsDone.crouch){questsDone.crouch=true;coins+=25;save();}if(mv&&!pl.c&&!pl.t){e.x+=(dx/d)*0.065;e.z+=(dz/d)*0.065;}}
+if(e.tp==='mother'&&!pl.t){e.x+=(dx/d)*0.036;e.z+=(dz/d)*0.036;}
+if(e.tp==='child'&&!pl.t){e.x+=(dx/d)*0.055;e.z+=(dz/d)*0.055;}
+if(e.tp==='mimic'){if(d<10)e.tw=true;if(e.tw&&!pl.t){e.col='#f06';e.nm='TWEAKING MIMIC!';e.x+=(dx/d)*0.065+(Math.random()-0.5)*0.25;e.z+=(dz/d)*0.065;}}
+if(e.tp==='sw'&&cps>=1){swTurn=true;e.col='#f11';e.nm='SKINWALKER!';if(!pl.t){e.x+=(dx/d)*0.06;e.z+=(dz/d)*0.06;}}
+if(e.tp==='crawl'){e.x+=(dx/d)*0.052;e.z+=(dz/d)*0.052;}
+var mon=(e.tp==='steve'||e.tp==='list'||e.tp==='mother'||e.tp==='child'||(e.tp==='mimic'&&e.tw)||(e.tp==='sw'&&swTurn)||e.tp==='crawl');
+if(mon&&!pl.t&&d<1.3){paused=true;dialog('CAUGHT!',e.nm+' caught '+selectedSkin+'!',new Array({t:'Restart',f:function(){closeDlg();startLvl(mode,floor);}},{t:'Main Menu',f:toMenu}),false);return;}
 }
 }
-if (stunTimer === 0 && !player.inBush) {
-if (e.type === 'steve') {
-var angleToSteve = Math.atan2(e.x - player.x, e.z - player.z);
-var diff = Math.abs(Math.atan2(Math.sin(angleToSteve - player.angle), Math.cos(angleToSteve - player.angle)));
-if (diff > 0.65 && dist > 1.2) { e.x += (dx / dist) * 0.06; e.z += (dz / dist) * 0.06; }
-}
-if (e.type === 'listener') {
-if (dist < 8 && player.crouch && !questsDone.crouch) {
-questsDone.crouch = true; coins += 25; saveProgress();
-document.getElementById('story-banner').textContent = 'QUEST COMPLETE: Silent Survivor (+25 Coins)!';
-}
-if (moving && !player.crouch && !player.inTree) {
-e.x += (dx / dist) * 0.065; e.z += (dz / dist) * 0.065;
-}
-}
-if (e.type === 'mother' && !player.inTree) {
-e.x += (dx / dist) * 0.036; e.z += (dz / dist) * 0.036;
-}
-if (e.type === 'child' && !player.inTree) {
-e.x += (dx / dist) * 0.055; e.z += (dz / dist) * 0.055;
-}
-if (e.type === 'mimic') {
-if (dist < 10) e.tweaking = true;
-if (e.tweaking && !player.inTree) {
-e.color = '#ff0066'; e.name = 'TWEAKING MIMIC!';
-e.x += (dx / dist) * 0.065 + (Math.random() - 0.5) * 0.25;
-e.z += (dz / dist) * 0.065;
+var W=cv.width,H=cv.height,hor=H*(pl.t?0.68:(pl.c?0.42:0.5));
+cx.fillStyle=mode==='sudie'?'#1a1418':'#260000';cx.fillRect(0,0,W,hor);
+cx.fillStyle=mode==='sudie'?'#2a2222':'#140303';cx.fillRect(0,hor,W,H-hor);
+var rl=ents.map(function(e){var rx=e.x-pl.x,rz=e.z-pl.z,d=Math.hypot(rx,rz),a=Math.atan2(rx,rz)-pl.a;a=Math.atan2(Math.sin(a),Math.cos(a));return{e:e,d:d,a:a};}).filter(function(it){return it.d>0.4&&it.d<44&&Math.abs(it.a)<1.1;});
+rl.sort(function(a,b){return b.d-a.d;});
+for(var r=0;r<rl.length;r++){
+var it=rl[r],ent=it.e,sx=W0.5+Math.tan(it.a)(W0.65),sc=(H0.7)/it.d,ow=ent.wsc,oh=ent.hsc1.6,ty=hor-oh0.65;
+cx.fillStyle=ent.col;cx.fillRect(sx-ow/2,ty,ow,oh);
+if(ent.tp==='ban'){cx.fillStyle='#fff';cx.font='bold 14px Georgia';cx.textAlign='center';cx.fillText('SUDIE L. WILLIAMS TAG',sx,ty+oh0.6);}
+else if(ent.nm||ent.tp==='cp'){
+cx.fillStyle=ent.tp==='cp'?'#fe5':'#f22';
+if(ent.nm&&ent.tp!=='door'){cx.fillRect(sx-ow0.22,ty+oh0.2,ow0.14,ow0.14);cx.fillRect(sx+ow0.08,ty+oh0.2,ow0.14,ow*0.14);}
+cx.font='bold 12px Georgia';cx.textAlign='center';cx.fillText(ent.tp==='cp'?'CHECKPOINT':ent.nm,sx,ty-5);
 }
 }
-if (e.type === 'skinwalker' && checkpointsReached >= 1) {
-if (!skinwalkerTurned) {
-skinwalkerTurned = true;
-document.getElementById('story-banner').textContent = 'YOUR FRIEND WAS A SKINWALKER! CLIMB A TREE OR HIDE (E)!';
-}
-e.color = '#ff1111'; e.name = 'SKINWALKER!';
-if (!player.inTree) { e.x += (dx / dist) * 0.06; e.z += (dz / dist) * 0.06; }
-}
-if (e.type === 'crawler') {
-e.x += (dx / dist) * 0.052; e.z += (dz / dist) * 0.052;
-}
-var isMonster = (e.type === 'steve' || e.type === 'listener' || e.type === 'mother' || e.type === 'child' ||
-(e.type === 'mimic' && e.tweaking) || (e.type === 'skinwalker' && skinwalkerTurned) || e.type === 'crawler');
-if (isMonster && !player.inTree && dist < 1.3) {
-isPaused = true;
-openDialog(
-'YOU WERE CAUGHT!',
-e.name + ' caught ' + selectedSkin + '!',
-new Array(
-{ label: 'Restart Floor', action: function() { closeDialog(); startLevel(currentMode, currentFloor); } },
-{ label: 'Main Menu', action: returnMainMenu }
-),
-false
-);
-return;
-}
-}
-}
-var W = canvas.width, H = canvas.height;
-var horizon = H * (player.inTree ? 0.68 : (player.crouch ? 0.42 : 0.5));
-var skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
-if (currentMode === 'sudie') {
-skyGrad.addColorStop(0, '#121218'); skyGrad.addColorStop(1, '#331111');
-} else {
-skyGrad.addColorStop(0, '#0a0000'); skyGrad.addColorStop(1, '#4a0000');
-}
-ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, horizon);
-var groundGrad = ctx.createLinearGradient(0, horizon, 0, H);
-groundGrad.addColorStop(0, currentMode === 'sudie' ? '#2a2222' : '#1f0404');
-groundGrad.addColorStop(1, '#080000');
-ctx.fillStyle = groundGrad; ctx.fillRect(0, horizon, W, H - horizon);
-var renderList = entities.map(function(e) {
-var rx = e.x - player.x, rz = e.z - player.z;
-var dist = Math.hypot(rx, rz);
-var angle = Math.atan2(rx, rz) - player.angle;
-angle = Math.atan2(Math.sin(angle), Math.cos(angle));
-return { e: e, dist: dist, angle: angle };
-}).filter(function(item) { return item.dist > 0.4 && item.dist < 44 && Math.abs(item.angle) < 1.1; });
-renderList.sort(function(a, b) { return b.dist - a.dist; });
-for (var r = 0; r < renderList.length; r++) {
-var item = renderList[r], ent = item.e;
-var screenX = W * 0.5 + Math.tan(item.angle) * (W * 0.65);
-var scale = (H * 0.7) / item.dist;
-var objW = ent.w * scale;
-var objH = ent.h * scale * 1.6;
-var topY = horizon - objH * 0.65;
-ctx.fillStyle = ent.color;
-ctx.fillRect(screenX - objW / 2, topY, objW, objH);
-if (ent.type === 'banner') {
-ctx.strokeStyle = '#ffdd55';
-ctx.lineWidth = 2;
-ctx.strokeRect(screenX - objW / 2, topY, objW, objH);
-ctx.fillStyle = '#ffffff';
-ctx.font = 'bold ' + Math.max(11, Math.min(20, Math.floor(scale * 0.24))) + 'px Georgia';
-ctx.textAlign = 'center';
-ctx.fillText('SUDIE L. WILLIAMS TAG', screenX, topY + objH * 0.65);
-} else if (ent.name || ent.type === 'cp') {
-ctx.fillStyle = ent.type === 'cp' ? '#ffee55' : (ent.type === 'door' ? '#ffbb88' : '#ff2222');
-if (ent.name && ent.type !== 'door') {
-ctx.fillRect(screenX - objW * 0.22, topY + objH * 0.2, objW * 0.14, objW * 0.14);
-ctx.fillRect(screenX + objW * 0.08, topY + objH * 0.2, objW * 0.14, objW * 0.14);
-}
-ctx.font = 'bold ' + Math.max(10, Math.min(18, Math.floor(scale * 0.22))) + 'px Georgia';
-ctx.textAlign = 'center';
-ctx.fillText(ent.type === 'cp' ? 'CHECKPOINT' : ent.name, screenX, topY - 6);
-}
-}
-if (player.inBush) {
-ctx.fillStyle = 'rgba(10, 45, 10, 0.55)';
-ctx.fillRect(0, 0, W, H);
-}
+if(pl.b){cx.fillStyle='rgba(10,45,10,0.55)';cx.fillRect(0,0,W,H);}
 }
 })();
+
+
