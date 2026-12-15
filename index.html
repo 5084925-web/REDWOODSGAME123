@@ -5,33 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welcome to the Red Woods</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: 'Georgia', serif; }
-  body, html { width: 100%; height: 100%; overflow: hidden; background: #0a0000; color: #ffdddd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: Georgia, serif; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #140000; color: #ffdddd; }
 
-  /* TITLE SCREEN (Uses title.png in your GitHub repo) */
+  /* RED WOODS TITLE SCREEN */
   #title-screen {
-    position: fixed; inset: 0;
-    background: #1a0000 url('title.png') no-repeat center center;
-    background-size: 100% 100%;
-    z-index: 10;
+    position: fixed; inset: 0; z-index: 10;
+    background: radial-gradient(circle at 50% 45%, #a80000 0%, #3d0000 65%, #120000 100%);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
+  }
+  #bg-trees {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  }
+  #title-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 1;
   }
 
-  /* POLISHED CLICKABLE BUTTONS OVER YOUR IMAGE */
-  .hotspot {
-    position: absolute; cursor: pointer;
-    border-radius: 12px; transition: transform 0.12s, box-shadow 0.2s, background 0.2s;
+  .top-bar { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .top-row { display: flex; gap: 12px; }
+  .menu-btn {
+    background: rgba(110, 0, 0, 0.88); color: #ffcccc; border: 2px solid #590000;
+    padding: 10px 22px; border-radius: 12px; font-size: 20px; font-weight: bold; cursor: pointer;
+    text-shadow: 2px 2px 4px #000; box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
   }
-  .hotspot:hover { background: rgba(255, 0, 0, 0.22); box-shadow: 0 0 22px rgba(255, 30, 30, 0.85); transform: scale(1.04); }
-  .hotspot:active { transform: scale(0.92); }
+  .menu-btn:hover { background: #b30000; box-shadow: 0 0 22px #ff2222; transform: scale(1.06); }
+  .menu-btn:active { transform: scale(0.92); }
 
-  #btn-music      { top: 2.5%; left: 0.8%; width: 21.5%; height: 8.5%; }
-  #btn-settings   { top: 2.5%; left: 23.2%; width: 14.5%; height: 8.5%; }
-  #btn-fullscreen { top: 13%;  left: 0.8%; width: 19.5%; height: 8.5%; }
-  #btn-play       { top: 47%;  left: 32%;  width: 30%;   height: 11.5%; }
-  #btn-shop       { top: 72%;  left: 3.5%; width: 15%;   height: 10%; }
-  #btn-chars      { top: 72%;  left: 22.5%;width: 28%;   height: 10%; }
-  #btn-quests     { top: 72%;  left: 53.5%;width: 19%;   height: 10%; }
-  #btn-sudie      { top: 72%;  left: 75.5%;width: 21%;   height: 10%; }
+  .center-area { position: relative; z-index: 3; text-align: center; margin-top: -15px; }
+  .game-title {
+    font-size: clamp(28px, 5vw, 58px); color: #120000; letter-spacing: 3px;
+    text-shadow: 0 0 14px #ff1a1a, 0 0 5px #ff0000; font-weight: bold; margin-bottom: 24px;
+  }
+  #btn-play {
+    font-size: clamp(24px, 3.5vw, 36px); padding: 16px 46px;
+    background: rgba(125, 0, 0, 0.92); border: 2px solid #ff2a2a;
+  }
+
+  .bottom-bar {
+    position: relative; z-index: 3; display: flex; flex-wrap: wrap;
+    justify-content: space-around; gap: 12px; padding-bottom: 12px;
+  }
+  .bottom-bar .menu-btn { font-size: clamp(16px, 2.2vw, 24px); padding: 12px 26px; }
 
   /* POPUP WINDOWS */
   .modal {
@@ -40,187 +55,196 @@
   }
   .modal-box {
     background: #1c0404; border: 3px solid #990000; border-radius: 14px;
-    padding: 25px; width: 460px; max-width: 92%; text-align: center;
-    box-shadow: 0 0 40px #ff000066; animation: popIn 0.18s ease-out;
+    padding: 24px; width: 460px; max-width: 92%; text-align: center;
+    box-shadow: 0 0 40px #ff000066;
   }
-  @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .modal-box h2 { color: #ff3b3b; margin-bottom: 12px; font-size: 26px; }
-  .modal-box p { margin-bottom: 14px; line-height: 1.45; font-size: 16px; }
+  .modal-body { margin-bottom: 16px; line-height: 1.5; font-size: 16px; white-space: pre-line; }
+  .modal-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .ui-btn {
     background: #5c0000; color: #fff; border: 2px solid #ff3b3b;
-    padding: 10px 20px; margin: 6px; border-radius: 8px; cursor: pointer;
-    font-size: 16px; transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
-  }
-  .ui-btn:hover { background: #940000; transform: scale(1.06); box-shadow: 0 0 12px #ff3b3b; }
-  .ui-btn:active { transform: scale(0.92); }
-  input {
-    padding: 10px; width: 82%; border-radius: 6px; border: 2px solid #8a0000;
-    background: #0d0000; color: #fff; font-size: 16px; margin-bottom: 10px; text-align: center;
-  }
-
-  /* IN-GAME HUD */
-  #hud { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; }
-  #top-controls {
-    pointer-events: auto; position: absolute; top: 15px; right: 15px; display: flex; gap: 8px;
-  }
-  .hud-btn {
-    background: #4a0000; color: white; border: 2px solid #ff2a2a;
-    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px;
+    padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px;
     transition: transform 0.1s, background 0.2s;
   }
-  .hud-btn:hover { background: #850000; transform: scale(1.05); }
-  .hud-btn:active { transform: scale(0.92); }
+  .ui-btn:hover { background: #940000; transform: scale(1.06); }
+  .ui-btn:active { transform: scale(0.92); }
+  #admin-input {
+    display: none; padding: 10px; width: 82%; border-radius: 6px; border: 2px solid #8a0000;
+    background: #0d0000; color: #fff; font-size: 16px; margin: 0 auto 14px auto; text-align: center;
+  }
+
+  /* 3D GAME SCREEN & HUD */
+  #game-canvas { display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  #hud { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  #top-controls { pointer-events: auto; position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; }
+  .hud-btn {
+    background: #4a0000; color: white; border: 2px solid #ff2a2a;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold;
+  }
+  .hud-btn:hover { background: #850000; }
   #status-bar {
-    position: absolute; top: 15px; left: 15px; background: rgba(20,0,0,0.82);
+    position: absolute; top: 15px; left: 15px; background: rgba(20,0,0,0.85);
     padding: 10px 15px; border-radius: 8px; border: 1px solid #900; font-size: 14px; line-height: 1.5;
   }
-  #story-banner {
-    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
-    background: rgba(12, 0, 0, 0.9); border: 2px solid #a00; padding: 12px 22px;
-    border-radius: 10px; max-width: 85%; text-align: center; font-size: 16px;
-  }
   #controls-hint {
-    position: absolute; bottom: 85px; left: 15px; background: rgba(0,0,0,0.65);
-    padding: 8px 12px; border-radius: 6px; font-size: 12px; color: #ffaaaa;
+    position: absolute; bottom: 85px; left: 15px; background: rgba(0,0,0,0.75);
+    padding: 8px 12px; border-radius: 6px; font-size: 13px; color: #ffbbbb;
   }
-  #crosshair {
-    position: absolute; top: 50%; left: 50%; width: 8px; height: 8px;
-    background: rgba(255,255,255,0.7); border-radius: 50%; transform: translate(-50%, -50%);
+  #story-banner {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(12, 0, 0, 0.92); border: 2px solid #a00; padding: 12px 22px;
+    border-radius: 10px; max-width: 88%; text-align: center; font-size: 16px;
   }
 </style>
 </head>
 <body>
 
-<!-- TITLE SCREEN -->
 <div id="title-screen">
-  <div id="btn-music" class="hotspot" title="Toggle Scary Music"></div>
-  <div id="btn-settings" class="hotspot" title="Settings & Admin Code"></div>
-  <div id="btn-fullscreen" class="hotspot" title="Full Screen"></div>
-  <div id="btn-play" class="hotspot" title="Play Story"></div>
-  <div id="btn-shop" class="hotspot" title="Shop"></div>
-  <div id="btn-chars" class="hotspot" title="Characters"></div>
-  <div id="btn-quests" class="hotspot" title="Quests"></div>
-  <div id="btn-sudie" class="hotspot" title="Sudie Halls"></div>
+  <canvas id="bg-trees"></canvas>
+  <img id="title-photo" src="title.png" onerror="this.style.display='none'" alt="">
+
+  <div class="top-bar">
+    <div class="top-row">
+      <button class="menu-btn" id="btn-music">MUSIC: OFF</button>
+      <button class="menu-btn" id="btn-settings">SETTINGS</button>
+    </div>
+    <button class="menu-btn" id="btn-fullscreen">FULL SCREEN</button>
+  </div>
+
+  <div class="center-area">
+    <div class="game-title">WELCOME TO THE RED WOODS</div>
+    <button class="menu-btn" id="btn-play">PLAY STORY</button>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="menu-btn" id="btn-shop">SHOP</button>
+    <button class="menu-btn" id="btn-chars">CHARACTERS</button>
+    <button class="menu-btn" id="btn-quests">QUESTS</button>
+    <button class="menu-btn" id="btn-sudie">SUDIE HALLS</button>
+  </div>
 </div>
 
-<!-- IN-GAME HUD -->
+<canvas id="game-canvas"></canvas>
 <div id="hud">
   <div id="status-bar">
-    <b>Coins:</b> <span id="coin-count">50</span> | <b>Checkpoints:</b> <span id="cp-count">0/3</span><br>
-    <b>State:</b> <span id="player-state">Walking</span> | <b>Weapon:</b> <span id="weapon-name">Flashlight</span>
+    Coins: <span id="coin-count">50</span> | Goal: <span id="cp-count">0/3 Checkpoints</span><br>
+    State: <span id="player-state">Walking</span> | Weapon: <span id="weapon-name">Flashlight</span>
   </div>
   <div id="top-controls">
     <button class="hud-btn" id="hud-fs-btn">FULL SCREEN</button>
     <button class="hud-btn" id="pause-btn">PAUSE (P)</button>
   </div>
   <div id="controls-hint">
-    <b>WASD:</b> Move | <b>Left/Right Arrows or Mouse:</b> Turn | <b>C:</b> Crouch (Silent)<br>
-    <b>E:</b> Hide in Bush / Climb Tree | <b>F:</b> Use Weapon / Stun Monster
+    W/S: Walk | A/D or Arrows: Turn | C: Crouch (Silent) | E: Hide in Bush / Climb Tree | F: Stun Monsters
   </div>
-  <div id="crosshair"></div>
   <div id="story-banner">Welcome to The Red Woods...</div>
 </div>
 
-<!-- POPUP MODAL -->
 <div id="modal" class="modal">
-  <div class="modal-box" id="modal-content"></div>
+  <div class="modal-box">
+    <h2 id="modal-title">Title</h2>
+    <div class="modal-body" id="modal-body"></div>
+    <input id="admin-input" placeholder="Type secret code here..." />
+    <div class="modal-buttons" id="modal-buttons"></div>
+  </div>
 </div>
 
-<script src="https://cloudflare.com"></script>
 <script>
-  let coins = parseInt(localStorage.getItem('rw_coins') || '50');
-  let unlockedSecret = localStorage.getItem('rw_secret') === 'true';
-  let equippedWeapon = localStorage.getItem('rw_weapon') || 'Flashlight';
-  let selectedSkin = localStorage.getItem('rw_skin') || 'Jim';
-  let musicOn = false;
-  let audioCtx = null;
-  let droneOsc = null;
-  let isPaused = false;
-  let gameActive = false;
-  let sudieMode = false;
-  let checkpointsReached = 0;
+(function() {
+  // Draw Red Woods silhouette trees on title screen background
+  var bgCanvas = document.getElementById('bg-trees');
+  var bgCtx = bgCanvas.getContext('2d');
+  function drawTitleTrees() {
+    bgCanvas.width = window.innerWidth;
+    bgCanvas.height = window.innerHeight;
+    bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+    bgCtx.fillStyle = '#0d0000';
+    for (var i = 0; i < 28; i++) {
+      var x = (i / 28) * bgCanvas.width + (i % 3) * 12;
+      var w = 10 + (i % 4) * 6;
+      bgCtx.fillRect(x, 0, w, bgCanvas.height);
+      bgCtx.fillRect(x - 18, bgCanvas.height * 0.25, 45, 5);
+      bgCtx.fillRect(x - 10, bgCanvas.height * 0.45, 35, 4);
+    }
+  }
+  drawTitleTrees();
+  window.addEventListener('resize', drawTitleTrees);
+
+  // Game State
+  var coins = parseInt(localStorage.getItem('rw_coins') || '50', 10);
+  var unlockedSecret = localStorage.getItem('rw_secret') === 'true';
+  var equippedWeapon = localStorage.getItem('rw_weapon') || 'Flashlight';
+  var selectedSkin = localStorage.getItem('rw_skin') || 'Jim';
+  var musicOn = false;
+  var audioCtx = null;
+  var droneOsc = null;
+  var isPaused = false;
+  var gameActive = false;
+  var sudieMode = false;
 
   function saveProgress() {
-    localStorage.setItem('rw_coins', coins);
-    localStorage.setItem('rw_secret', unlockedSecret);
-    localStorage.setItem('rw_weapon', equippedWeapon);
-    localStorage.setItem('rw_skin', selectedSkin);
+    try {
+      localStorage.setItem('rw_coins', String(coins));
+      localStorage.setItem('rw_secret', String(unlockedSecret));
+      localStorage.setItem('rw_weapon', equippedWeapon);
+      localStorage.setItem('rw_skin', selectedSkin);
+    } catch (e) {}
   }
 
   function playClick() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(190, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(55, audioCtx.currentTime + 0.08);
-    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(55, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } catch (e) {}
   }
 
-  function toggleMusic() {
+  function openDialog(title, message, buttons, showInput) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = message;
+    var inputEl = document.getElementById('admin-input');
+    inputEl.style.display = showInput ? 'block' : 'none';
+    if (showInput) inputEl.value = '';
+
+    var btnContainer = document.getElementById('modal-buttons');
+    btnContainer.innerHTML = '';
+    buttons.forEach(function(b) {
+      var btn = document.createElement('button');
+      btn.className = 'ui-btn';
+      btn.textContent = b.label;
+      btn.onclick = function() {
+        playClick();
+        b.action();
+      };
+      btnContainer.appendChild(btn);
+    });
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function closeDialog() {
+    document.getElementById('modal').style.display = 'none';
+  }
+
+  // Music Button
+  document.getElementById('btn-music').onclick = function() {
     playClick();
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     musicOn = !musicOn;
-    if (musicOn && !droneOsc) {
-      droneOsc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      droneOsc.type = 'sawtooth';
-      droneOsc.frequency.value = 46;
-      g.gain.value = 0.04;
-      droneOsc.connect(g); g.connect(audioCtx.destination);
-      droneOsc.start();
-    } else if (!musicOn && droneOsc) {
-      droneOsc.stop(); droneOsc = null;
-    }
-    showModal("Scary Music", "<p>Background horror ambience is now <b>" + (musicOn ? "ON" : "OFF") + "</b>.</p>");
-  }
-
-  function toggleFullScreen() {
-    playClick();
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
-    else document.exitFullscreen().catch(function(){});
-  }
-
-  function showModal(title, html, showClose) {
-    if (showClose === undefined) showClose = true;
-    const m = document.getElementById('modal');
-    const c = document.getElementById('modal-content');
-    c.innerHTML = "<h2>" + title + "</h2>" + html + (showClose ? '<br><button class="ui-btn" onclick="closeModal()">Close</button>' : '');
-    m.style.display = 'flex';
-  }
-  window.closeModal = function() { playClick(); document.getElementById('modal').style.display = 'none'; };
-
-  document.getElementById('btn-music').onclick = toggleMusic;
-  document.getElementById('btn-fullscreen').onclick = toggleFullScreen;
-  document.getElementById('hud-fs-btn').onclick = toggleFullScreen;
-
-  document.getElementById('btn-settings').onclick = function() {
-    playClick();
-    showModal("Settings & Admin Code",
-      '<p>Enter Secret Admin Code to unlock the hidden character &amp; universal weapon:</p>' +
-      '<input id="admin-input" placeholder="Enter code..." />' +
-      '<br><button class="ui-btn" onclick="redeemCode()">Redeem Code</button>'
-    );
-  };
-
-  window.redeemCode = function() {
-    playClick();
-    const val = document.getElementById('admin-input').value.trim().toLowerCase();
-    if (val === "luke and grant") {
-      unlockedSecret = true;
-      equippedWeapon = "Admin Soul Blade (All Skins)";
-      saveProgress();
-      showModal("ADMIN CODE ACCEPTED!", "<p>Unlocked <b>The Red Woods Guardian</b> secret character AND the <b>Admin Soul Blade</b>—usable on ANY skin!</p>");
-    } else {
-      showModal("Wrong Code", "<p>Invalid code. Hint: Enter the two tutorial helpers' names (<b>Luke and Grant</b>).</p>");
-    }
-  };
-
-  document.getElementById('btn-shop').onclick = function() {
-    playClick();
-    let adminHtml = unlockedSecret ? '<p><b>Admin Weapon</b> - Equip Soul Blade on ' + selectedSkin + '</p><button class="ui-btn" onclick="equipAdmin()">Equip Soul Blade</button>' : '';
-    showModal("Lobby Shop (Coins: " + coins + ")",
-      '<p><b>Hunter Pack</b> - Starts with Bear Trap (30 Coins)</p>' +
+    this.textContent = 'MUSIC: ' + (musicOn ? 'ON' : 'OFF');
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (musicOn && !droneOsc) {
+        droneOsc = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        droneOsc.type = 'sawtooth';
+        droneOsc.frequency.value = 46;
+        g.gain.value = 0.04;
+        droneOsc.connect(g);
