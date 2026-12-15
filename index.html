@@ -96,304 +96,251 @@ body,html{width:100%;height:100%;overflow:hidden;background:#140000;color:#fdd}
   </div>
 </div>
 <script>
-(function(){
-  var bgC=document.getElementById('bg-trees'),bgX=bgC.getContext('2d');
-  function drawTrees(){bgC.width=window.innerWidth;bgC.height=window.innerHeight;bgX.fillStyle='#0d0000';for(var i=0;i<28;i++){var x=(i/28)*bgC.width+(i%3)*12;bgX.fillRect(x,0,12+(i%4)*5,bgC.height);}}
-  drawTrees();window.addEventListener('resize',drawTrees);
+var bgC=document.getElementById('bg-trees'),bgX=bgC.getContext('2d');
+function drawTrees(){bgC.width=window.innerWidth;bgC.height=window.innerHeight;bgX.fillStyle='#0d0000';for(var i=0;i<28;i++){var x=(i/28)*bgC.width+(i%3)*12;bgX.fillRect(x,0,12+(i%4)*5,bgC.height);}}
+drawTrees();window.addEventListener('resize',drawTrees);
 
-  var coins=50,unlockedSecret=false,ownedChars=new Array('Jim'),equippedWeapon='Flashlight',selectedSkin='Jim',questsDone={cp:false,crouch:false,hide:false,sudie:false};
-  try{
-    if(localStorage.getItem('rw_coins'))coins=parseInt(localStorage.getItem('rw_coins'),10);
-    if(localStorage.getItem('rw_secret'))unlockedSecret=localStorage.getItem('rw_secret')==='true';
-    if(localStorage.getItem('rw_chars'))ownedChars=JSON.parse(localStorage.getItem('rw_chars'));
-    if(localStorage.getItem('rw_weapon'))equippedWeapon=localStorage.getItem('rw_weapon');
-    if(localStorage.getItem('rw_skin'))selectedSkin=localStorage.getItem('rw_skin');
-    if(localStorage.getItem('rw_quests'))questsDone=JSON.parse(localStorage.getItem('rw_quests'));
-  }catch(e){}
+var coins=50,unlockedSecret=false,ownedChars=new Array('Jim'),equippedWeapon='Flashlight',selectedSkin='Jim',questsDone={cp:false,crouch:false,hide:false,sudie:false};
+try{
+  if(localStorage.getItem('rw_coins'))coins=parseInt(localStorage.getItem('rw_coins'),10);
+  if(localStorage.getItem('rw_secret'))unlockedSecret=localStorage.getItem('rw_secret')==='true';
+  if(localStorage.getItem('rw_chars'))ownedChars=JSON.parse(localStorage.getItem('rw_chars'));
+  if(localStorage.getItem('rw_weapon'))equippedWeapon=localStorage.getItem('rw_weapon');
+  if(localStorage.getItem('rw_skin'))selectedSkin=localStorage.getItem('rw_skin');
+  if(localStorage.getItem('rw_quests'))questsDone=JSON.parse(localStorage.getItem('rw_quests'));
+}catch(e){}
 
-  function updateUI(){document.getElementById('lobby-wallet').textContent='Coins: '+coins;document.getElementById('coin-count').textContent=coins;}
+function updateUI(){document.getElementById('lobby-wallet').textContent='Coins: '+coins;document.getElementById('coin-count').textContent=coins;}
+updateUI();
+function save(){
+  try{localStorage.setItem('rw_coins',String(coins));localStorage.setItem('rw_secret',String(unlockedSecret));localStorage.setItem('rw_chars',JSON.stringify(ownedChars));localStorage.setItem('rw_weapon',equippedWeapon);localStorage.setItem('rw_skin',selectedSkin);localStorage.setItem('rw_quests',JSON.stringify(questsDone));}catch(e){}
   updateUI();
-  function save(){
-    try{localStorage.setItem('rw_coins',String(coins));localStorage.setItem('rw_secret',String(unlockedSecret));localStorage.setItem('rw_chars',JSON.stringify(ownedChars));localStorage.setItem('rw_weapon',equippedWeapon);localStorage.setItem('rw_skin',selectedSkin);localStorage.setItem('rw_quests',JSON.stringify(questsDone));}catch(e){}
-    updateUI();
-  }
+}
 
-  var musicOn=false,audioCtx=null,rabbitTimer=null,rabbitStep=0;
-  var notes=new Array(392,330,262,392,330,262,392,440,392,0,349,294,247,349,294,247,349,392,330,0,523,494,440,392,349,330,294,330,294,0,392,330,262,392,330,262,330,294,262,0);
-  function playNote(f,d){
-    try{
-      if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==='suspended')audioCtx.resume();
-      if(f<=0)return;
-      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type='sine';o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(f*0.99,audioCtx.currentTime+d/1000);
-      g.gain.setValueAtTime(0.16,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d/1000+0.14);
-      o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d/1000+0.15);
-    }catch(e){}
-  }
-  function stepRabbit(){if(!musicOn)return;playNote(notes[rabbitStep%notes.length],260);rabbitStep++;rabbitTimer=setTimeout(stepRabbit,300);}
-  function clickSfx(){playNote(180,70);}
+var musicOn=false,audioCtx=null,rabbitTimer=null,rabbitStep=0;
+var notes=new Array(392,330,262,392,330,262,392,440,392,0,349,294,247,349,294,247,349,392,330,0,523,494,440,392,349,330,294,330,294,0,392,330,262,392,330,262,330,294,262,0);
+function playNote(f,d){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    if(f<=0)return;
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(f*0.99,audioCtx.currentTime+d/1000);
+    g.gain.setValueAtTime(0.16,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d/1000+0.14);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d/1000+0.15);
+  }catch(e){}
+}
+function stepRabbit(){if(!musicOn)return;playNote(notes[rabbitStep%notes.length],260);rabbitStep++;rabbitTimer=setTimeout(stepRabbit,300);}
+function clickSfx(){playNote(180,70);}
 
-  var mBtn=document.getElementById('btn-music');
-  mBtn.onclick=function(){clickSfx();musicOn=!musicOn;mBtn.textContent=musicOn?'MUSIC: ON':'MUSIC: OFF';clearTimeout(rabbitTimer);if(musicOn){rabbitStep=0;stepRabbit();}};
+var mBtn=document.getElementById('btn-music');
+mBtn.onclick=function(){clickSfx();musicOn=!musicOn;mBtn.textContent=musicOn?'MUSIC: ON':'MUSIC: OFF';clearTimeout(rabbitTimer);if(musicOn){rabbitStep=0;stepRabbit();}};
 
-  function dialog(title,msg,btns,inp){
-    document.getElementById('modal-title').textContent=title;document.getElementById('modal-body').textContent=msg;
-    var el=document.getElementById('admin-input');el.style.display=inp?'block':'none';if(inp)el.value='';
-    var box=document.getElementById('modal-buttons');box.innerHTML='';
-    btns.forEach(function(b){var bt=document.createElement('button');bt.className='ui-btn';bt.textContent=b.t;bt.onclick=function(){clickSfx();b.f();};box.appendChild(bt);});
-    document.getElementById('modal').style.display='flex';
-  }
-  function closeDlg(){document.getElementById('modal').style.display='none';}
-  function fs(){clickSfx();if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen().catch(function(){});}
-  document.getElementById('btn-fullscreen').onclick=fs;document.getElementById('hud-fs-btn').onclick=fs;
+function dialog(title,msg,btns,inp){
+  document.getElementById('modal-title').textContent=title;document.getElementById('modal-body').textContent=msg;
+  var el=document.getElementById('admin-input');el.style.display=inp?'block':'none';if(inp)el.value='';
+  var box=document.getElementById('modal-buttons');box.innerHTML='';
+  btns.forEach(function(b){var bt=document.createElement('button');bt.className='ui-btn';bt.textContent=b.t;bt.onclick=function(){clickSfx();b.f();};box.appendChild(bt);});
+  document.getElementById('modal').style.display='flex';
+}
+function closeDlg(){document.getElementById('modal').style.display='none';}
+function fs(){clickSfx();if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen().catch(function(){});}
+document.getElementById('btn-fullscreen').onclick=fs;document.getElementById('hud-fs-btn').onclick=fs;
 
-  document.getElementById('btn-settings').onclick=function(){
-    clickSfx();
-    dialog('Settings & Admin Code','Enter Admin Code ("Luke and Grant") for hidden character & universal weapon for ANY skin:',new Array(
-      {t:'Redeem',f:function(){
-        if(document.getElementById('admin-input').value.trim().toLowerCase()==='luke and grant'){
-          unlockedSecret=true;if(ownedChars.indexOf('Red Woods Guardian')===-1)ownedChars.push('Red Woods Guardian');
-          equippedWeapon='Admin Soul Blade (Any Skin)';save();
-          dialog('UNLOCKED!','Unlocked Red Woods Guardian & Admin Soul Blade for ANY skin!',new Array({t:'OK',f:closeDlg}),false);
-        }else dialog('Wrong Code','Type: Luke and Grant',new Array({t:'Retry',f:closeDlg}),false);
-      }},
-      {t:'Close',f:closeDlg}
-    ),true);
-  };
+document.getElementById('btn-settings').onclick=function(){
+  clickSfx();
+  dialog('Settings & Admin Code','Enter Admin Code ("Luke and Grant") for hidden character & universal weapon for ANY skin:',new Array(
+    {t:'Redeem',f:function(){
+      if(document.getElementById('admin-input').value.trim().toLowerCase()==='luke and grant'){
+        unlockedSecret=true;if(ownedChars.indexOf('Red Woods Guardian')===-1)ownedChars.push('Red Woods Guardian');
+        equippedWeapon='Admin Soul Blade (Any Skin)';save();
+        dialog('UNLOCKED!','Unlocked Red Woods Guardian & Admin Soul Blade for ANY skin!',new Array({t:'OK',f:closeDlg}),false);
+      }else dialog('Wrong Code','Type: Luke and Grant',new Array({t:'Retry',f:closeDlg}),false);
+    }},
+    {t:'Close',f:closeDlg}
+  ),true);
+};
 
-  document.getElementById('btn-shop').onclick=function(){
-    clickSfx();
-    var b=new Array(
-      {t:'Hunter Pack (30c)',f:function(){if(coins>=30){coins-=30;if(ownedChars.indexOf('Hunter')===-1)ownedChars.push('Hunter');selectedSkin='Hunter';equippedWeapon='Bear Trap';save();closeDlg();}else dialog('Need 30 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}},
-      {t:'Ranger Pack (40c)',f:function(){if(coins>=40){coins-=40;if(ownedChars.indexOf('Ranger')===-1)ownedChars.push('Ranger');selectedSkin='Ranger';equippedWeapon='Flare Gun';save();closeDlg();}else dialog('Need 40 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}}
-    );
-    if(unlockedSecret)b.push({t:'Equip Admin Weapon',f:function(){equippedWeapon='Admin Soul Blade (Any Skin)';save();closeDlg();}});
-    b.push({t:'Close',f:closeDlg});
-    dialog('Shop (Coins: '+coins+')','Starter Packs:\n- Hunter Pack (30c): Bear Trap\n- Ranger Pack (40c): Flare Gun',b,false);
-  };
-
-  var catalog=new Array({n:'Jim',c:0,w:'Flashlight'},{n:'Luke',c:25,w:'Lantern'},{n:'Grant',c:25,w:'Axe'},{n:'Shadow Walker',c:60,w:'Stealth Cloak'});
-  function openChars(){
-    var b=new Array();
-    catalog.forEach(function(c){
-      var own=ownedChars.indexOf(c.n)!==-1;
-      b.push({t:own?'Equip '+c.n:'Buy '+c.n+' ('+c.c+'c)',f:function(){
-        if(own){selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
-        else if(coins>=c.c){coins-=c.c;ownedChars.push(c.n);selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
-        else dialog('Not Enough Coins','Need '+c.c+' coins!',new Array({t:'OK',f:openChars}),false);
-      }});
-    });
-    if(unlockedSecret)b.push({t:'Equip Guardian (Secret)',f:function(){selectedSkin='Red Woods Guardian';equippedWeapon='Admin Soul Blade (Any Skin)';save();openChars();}});
-    b.push({t:'Close',f:closeDlg});
-    dialog('Characters (Coins: '+coins+')','Skin: '+selectedSkin+' | Weapon: '+equippedWeapon+'\nOwned: '+ownedChars.join(', '),b,false);
-  }
-  document.getElementById('btn-chars').onclick=function(){clickSfx();openChars();};
-
-  document.getElementById('btn-quests').onclick=function(){
-    clickSfx();
-    var txt=(questsDone.crouch?'[DONE] ':'[OPEN] ')+'Crouch (C) past The Listener (+25c)\n'+(questsDone.hide?'[DONE] ':'[OPEN] ')+'Hide in bush or climb tree (E) (+25c)\n'+(questsDone.cp?'[DONE] ':'[OPEN] ')+'Beat Floor 1 (+50c)\n'+(questsDone.sudie?'[DONE] ':'[OPEN] ')+'Survive Sudie Halls (+60c)';
-    dialog('Play Story Quests',txt,new Array({t:'Close',f:closeDlg}),false);
-  };
-
-  var slide=0,slides=new Array(
-    {s:'pizza',t:'On a dark night, Jim wanted pizza at The Pizza Place... but something felt off. Everybody inside was smiling like their life depended on it.'},
-    {s:'portal',t:'One moment Jim was eating pizza - the next, a glowing portal opened beneath him and he fell straight through!'},
-    {s:'sign',t:'Jim landed beside a sign: "Welcome to The Red Woods." A stranger acted like a friend... (Watch out - they are a Skinwalker!)'},
-    {s:'tut',t:'Luke & Grant: "Use W/S to walk, A/D or Arrows to turn, C to crouch quietly past The Listener, E to hide/climb trees, and NEVER look away from Steve!"'}
+document.getElementById('btn-shop').onclick=function(){
+  clickSfx();
+  var b=new Array(
+    {t:'Hunter Pack (30c)',f:function(){if(coins>=30){coins-=30;if(ownedChars.indexOf('Hunter')===-1)ownedChars.push('Hunter');selectedSkin='Hunter';equippedWeapon='Bear Trap';save();closeDlg();}else dialog('Need 30 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}},
+    {t:'Ranger Pack (40c)',f:function(){if(coins>=40){coins-=40;if(ownedChars.indexOf('Ranger')===-1)ownedChars.push('Ranger');selectedSkin='Ranger';equippedWeapon='Flare Gun';save();closeDlg();}else dialog('Need 40 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}}
   );
-  function showSlide(i){
-    slide=i;var c=document.getElementById('cutscene-art'),cx=c.getContext('2d');
-    cx.fillStyle='#1f0303';cx.fillRect(0,0,680,300);cx.fillStyle='#fd7';cx.font='bold 24px Georgia';cx.textAlign='center';
-    if(slides[i].s==='pizza'){cx.fillText('THE PIZZA PLACE - CREEPY SMILES',340,150);}
-    else if(slides[i].s==='portal'){cx.strokeStyle='#f03';cx.lineWidth=6;cx.beginPath();cx.arc(340,150,80,0,Math.PI*2);cx.stroke();cx.fillText('FALLING THROUGH THE PORTAL',340,155);}
-    else if(slides[i].s==='sign'){cx.fillText('SIGN: "Welcome to The Red Woods"',340,150);}
-    else{cx.fillText('LUKE & GRANT TUTORIAL',340,150);}
-    document.getElementById('cutscene-text').textContent=slides[i].t;
-    document.getElementById('cutscene-next').textContent=i===3?'Start Floor 1':'Next';
-  }
-  document.getElementById('btn-play').onclick=function(){clickSfx();document.getElementById('title-screen').style.display='none';document.getElementById('cutscene-screen').style.display='flex';showSlide(0);};
-  document.getElementById('cutscene-next').onclick=function(){clickSfx();if(slide<3)showSlide(slide+1);else{document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);}};
-  document.getElementById('cutscene-skip').onclick=function(){clickSfx();document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);};
+  if(unlockedSecret)b.push({t:'Equip Admin Weapon',f:function(){equippedWeapon='Admin Soul Blade (Any Skin)';save();closeDlg();}});
+  b.push({t:'Close',f:closeDlg});
+  dialog('Shop (Coins: '+coins+')','Starter Packs:\n- Hunter Pack (30c): Bear Trap\n- Ranger Pack (40c): Flare Gun',b,false);
+};
 
-  document.getElementById('btn-sudie').onclick=function(){
-    clickSfx();
-    dialog('SUDIE L. WILLIAMS TAG','Survive The Mother & her Children in the school hallways and classrooms for 45 seconds! (+60c)',new Array({t:'Enter Sudie Halls',f:function(){closeDlg();startLvl('sudie',1);}},{t:'Back',f:closeDlg}),false);
-  };
-
-  var paused=false,active=false,mode='story',floor=1;
-  function pauseGame(){
-    if(!active)return;clickSfx();paused=true;
-    dialog('PAUSED','Mode: '+(mode==='sudie'?'Sudie Halls':'Floor '+floor),new Array({t:'Resume',f:function(){paused=false;closeDlg();}},{t:'Restart',f:function(){closeDlg();startLvl(mode,floor);}},{t:'Main Menu',f:toMenu}),false);
-  }
-  document.getElementById('pause-btn').onclick=pauseGame;
-  document.getElementById('hud-restart-btn').onclick=function(){clickSfx();startLvl(mode,floor);};
-  function toMenu(){paused=false;active=false;closeDlg();document.getElementById('hud').style.display='none';document.getElementById('game-canvas').style.display='none';document.getElementById('title-screen').style.display='flex';updateUI();}
-
-  var cv=document.getElementById('game-canvas'),cx=cv.getContext('2d'),keys={},pl={x:0,z:0,a:0,c:false,t:false,b:false},ents=new Array(),cps=0,totCp=3,sTime=45,stun=0,swTurn=false;
-  document.addEventListener('keydown',function(e){
-    keys[e.code]=true;if(!active)return;
-    if(e.code==='KeyP'||e.code==='Escape')pauseGame();
-    if(e.code==='KeyC')pl.c=!pl.c;
-    if(e.code==='KeyE'){
-      var nt=ents.some(function(o){return o.tp==='tree'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
-      var nb=ents.some(function(o){return o.tp==='bush'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
-      if(nt){pl.t=!pl.t;pl.b=false;}else if(nb){pl.b=!pl.b;pl.t=false;}else{pl.t=false;pl.b=false;}
-      if((pl.t||pl.b)&&!questsDone.hide){questsDone.hide=true;coins+=25;save();document.getElementById('story-banner').textContent='QUEST COMPLETE: Hide/Climb (+25c)!';}
-    }
-    if(e.code==='KeyF'){clickSfx();stun=180;document.getElementById('story-banner').textContent='Used '+equippedWeapon+'! Monsters stunned!';}
+var catalog=new Array({n:'Jim',c:0,w:'Flashlight'},{n:'Luke',c:25,w:'Lantern'},{n:'Grant',c:25,w:'Axe'},{n:'Shadow Walker',c:60,w:'Stealth Cloak'});
+function openChars(){
+  var b=new Array();
+  catalog.forEach(function(c){
+    var own=ownedChars.indexOf(c.n)!==-1;
+    b.push({t:own?'Equip '+c.n:'Buy '+c.n+' ('+c.c+'c)',f:function(){
+      if(own){selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
+      else if(coins>=c.c){coins-=c.c;ownedChars.push(c.n);selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
+      else dialog('Not Enough Coins','Need '+c.c+' coins!',new Array({t:'OK',f:openChars}),false);
+    }});
   });
-  document.addEventListener('keyup',function(e){keys[e.code]=false;});
+  if(unlockedSecret)b.push({t:'Equip Guardian (Secret)',f:function(){selectedSkin='Red Woods Guardian';equippedWeapon='Admin Soul Blade (Any Skin)';save();openChars();}});
+  b.push({t:'Close',f:closeDlg});
+  dialog('Characters (Coins: '+coins+')','Skin: '+selectedSkin+' | Weapon: '+equippedWeapon+'\nOwned: '+ownedChars.join(', '),b,false);
+}
+document.getElementById('btn-chars').onclick=function(){clickSfx();openChars();};
 
-  function startLvl(m,fl){
-    mode=m;floor=fl;
-    document.getElementById('title-screen').style.display='none';cv.style.display='block';document.getElementById('hud').style.display='block';
-    document.getElementById('skin-label').textContent=selectedSkin;document.getElementById('weapon-name').textContent=equippedWeapon;updateUI();
-    pl={x:0,z:0,a:0,c:false,t:false,b:false};cps=0;sTime=45;stun=0;swTurn=false;ents=new Array();
-    if(m==='sudie'){
-      document.getElementById('level-label').textContent='SUDIE L. WILLIAMS TAG';
-      for(var z=6;z<=54;z+=8){
-        ents.push({tp:'wall',x:-5.5,z:z,col:'#2b2222',w:1.5,h:1.2},{tp:'wall',x:5.5,z:z,col:'#2b2222',w:1.5,h:1.2});
-        ents.push({tp:'door',nm:'ROOM '+(100+z),x:-4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95},{tp:'door',nm:'ROOM '+(200+z),x:4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95});
-        if(z%16===6)ents.push({tp:'ban',nm:'SUDIE L. WILLIAMS TAG',x:0,z:z+4,col:'#800',w:3.4,h:0.35});
-        ents.push({tp:'bush',x:-3.2,z:z+1,col:'#1a3a2a',w:1.5,h:0.5});
-      }
-      ents.push({tp:'mother',nm:'THE MOTHER',x:0,z:32,col:'#590026',w:2.5,h:0.85});
-      for(var ch=0;ch<4;ch++)ents.push({tp:'child',nm:'MOTHERS CHILD',x:-3+ch*2,z:22+ch*3,col:'#914',w:0.8,h:0.4});
-      document.getElementById('story-banner').textContent='SUDIE L. WILLIAMS TAG: Survive The Mother & her Children until sunrise!';
-    }else{
-      document.getElementById('level-label').textContent='Floor '+fl+'/3';totCp=2+fl;
-      document.getElementById('cp-count').textContent='0/'+totCp+' Checkpoints';
-      for(var i=0;i<40;i++){
-        var tx=(Math.random()-0.5)*70,tz=(Math.random()-0.5)*70;if(Math.hypot(tx,tz)<5)continue;
-        ents.push({tp:'tree',x  function fs(){clickSfx();if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen().catch(function(){});}
-  document.getElementById('btn-fullscreen').onclick=fs;document.getElementById('hud-fs-btn').onclick=fs;
+document.getElementById('btn-quests').onclick=function(){
+  clickSfx();
+  var txt=(questsDone.crouch?'[DONE] ':'[OPEN] ')+'Crouch (C) past The Listener (+25c)\n'+(questsDone.hide?'[DONE] ':'[OPEN] ')+'Hide in bush or climb tree (E) (+25c)\n'+(questsDone.cp?'[DONE] ':'[OPEN] ')+'Beat Floor 1 (+50c)\n'+(questsDone.sudie?'[DONE] ':'[OPEN] ')+'Survive Sudie Halls (+60c)';
+  dialog('Play Story Quests',txt,new Array({t:'Close',f:closeDlg}),false);
+};
 
-  document.getElementById('btn-settings').onclick=function(){
-    clickSfx();
-    dialog('Settings & Admin Code','Enter Admin Code ("Luke and Grant") for hidden character & universal weapon for ANY skin:',new Array(
-      {t:'Redeem',f:function(){
-        if(document.getElementById('admin-input').value.trim().toLowerCase()==='luke and grant'){
-          unlockedSecret=true;if(ownedChars.indexOf('Red Woods Guardian')===-1)ownedChars.push('Red Woods Guardian');
-          equippedWeapon='Admin Soul Blade (Any Skin)';save();
-          dialog('UNLOCKED!','Unlocked Red Woods Guardian & Admin Soul Blade for ANY skin!',new Array({t:'OK',f:closeDlg}),false);
-        }else dialog('Wrong Code','Type: Luke and Grant',new Array({t:'Retry',f:closeDlg}),false);
-      }},
-      {t:'Close',f:closeDlg}
-    ),true);
-  };
+var slide=0,slides=new Array(
+  {s:'pizza',t:'On a dark night, Jim wanted pizza at The Pizza Place... but something felt off. Everybody inside was smiling like their life depended on it.'},
+  {s:'portal',t:'One moment Jim was eating pizza - the next, a glowing portal opened beneath him and he fell straight through!'},
+  {s:'sign',t:'Jim landed beside a sign: "Welcome to The Red Woods." A stranger acted like a friend... (Watch out - they are a Skinwalker!)'},
+  {s:'tut',t:'Luke & Grant: "Use W/S to walk, A/D or Arrows to turn, C to crouch quietly past The Listener, E to hide/climb trees, and NEVER look away from Steve!"'}
+);
+function showSlide(i){
+  slide=i;var c=document.getElementById('cutscene-art'),cx=c.getContext('2d');
+  cx.fillStyle='#1f0303';cx.fillRect(0,0,680,300);cx.fillStyle='#fd7';cx.font='bold 24px Georgia';cx.textAlign='center';
+  if(slides[i].s==='pizza'){cx.fillText('THE PIZZA PLACE - CREEPY SMILES',340,150);}
+  else if(slides[i].s==='portal'){cx.strokeStyle='#f03';cx.lineWidth=6;cx.beginPath();cx.arc(340,150,80,0,Math.PI*2);cx.stroke();cx.fillText('FALLING THROUGH THE PORTAL',340,155);}
+  else if(slides[i].s==='sign'){cx.fillText('SIGN: "Welcome to The Red Woods"',340,150);}
+  else{cx.fillText('LUKE & GRANT TUTORIAL',340,150);}
+  document.getElementById('cutscene-text').textContent=slides[i].t;
+  document.getElementById('cutscene-next').textContent=i===3?'Start Floor 1':'Next';
+}
+document.getElementById('btn-play').onclick=function(){clickSfx();document.getElementById('title-screen').style.display='none';document.getElementById('cutscene-screen').style.display='flex';showSlide(0);};
+document.getElementById('cutscene-next').onclick=function(){clickSfx();if(slide<3)showSlide(slide+1);else{document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);}};
+document.getElementById('cutscene-skip').onclick=function(){clickSfx();document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);};
 
-  document.getElementById('btn-shop').onclick=function(){
-    clickSfx();
-    var b=new Array(
-      {t:'Hunter Pack (30c)',f:function(){if(coins>=30){coins-=30;if(ownedChars.indexOf('Hunter')===-1)ownedChars.push('Hunter');selectedSkin='Hunter';equippedWeapon='Bear Trap';save();closeDlg();}else dialog('Need 30 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}},
-      {t:'Ranger Pack (40c)',f:function(){if(coins>=40){coins-=40;if(ownedChars.indexOf('Ranger')===-1)ownedChars.push('Ranger');selectedSkin='Ranger';equippedWeapon='Flare Gun';save();closeDlg();}else dialog('Need 40 Coins','Play levels to earn coins!',new Array({t:'OK',f:closeDlg}),false);}}
-    );
-    if(unlockedSecret)b.push({t:'Equip Admin Weapon',f:function(){equippedWeapon='Admin Soul Blade (Any Skin)';save();closeDlg();}});
-    b.push({t:'Close',f:closeDlg});
-    dialog('Shop (Coins: '+coins+')','Starter Packs:\n- Hunter Pack (30c): Bear Trap\n- Ranger Pack (40c): Flare Gun',b,false);
-  };
+document.getElementById('btn-sudie').onclick=function(){
+  clickSfx();
+  dialog('SUDIE L. WILLIAMS TAG','Survive The Mother & her Children in the school hallways and classrooms for 45 seconds! (+60c)',new Array({t:'Enter Sudie Halls',f:function(){closeDlg();startLvl('sudie',1);}},{t:'Back',f:closeDlg}),false);
+};
+var paused=false,active=false,mode='story',floor=1;
+function pauseGame(){
+  if(!active)return;clickSfx();paused=true;
+  dialog('PAUSED','Mode: '+(mode==='sudie'?'Sudie Halls':'Floor '+floor),new Array({t:'Resume',f:function(){paused=false;closeDlg();}},{t:'Restart',f:function(){closeDlg();startLvl(mode,floor);}},{t:'Main Menu',f:toMenu}),false);
+}
+document.getElementById('pause-btn').onclick=pauseGame;
+document.getElementById('hud-restart-btn').onclick=function(){clickSfx();startLvl(mode,floor);};
+function toMenu(){paused=false;active=false;closeDlg();document.getElementById('hud').style.display='none';document.getElementById('game-canvas').style.display='none';document.getElementById('title-screen').style.display='flex';updateUI();}
 
-  var catalog=new Array({n:'Jim',c:0,w:'Flashlight'},{n:'Luke',c:25,w:'Lantern'},{n:'Grant',c:25,w:'Axe'},{n:'Shadow Walker',c:60,w:'Stealth Cloak'});
-  function openChars(){
-    var b=new Array();
-    catalog.forEach(function(c){
-      var own=ownedChars.indexOf(c.n)!==-1;
-      b.push({t:own?'Equip '+c.n:'Buy '+c.n+' ('+c.c+'c)',f:function(){
-        if(own){selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
-        else if(coins>=c.c){coins-=c.c;ownedChars.push(c.n);selectedSkin=c.n;if(!unlockedSecret)equippedWeapon=c.w;save();openChars();}
-        else dialog('Not Enough Coins','Need '+c.c+' coins!',new Array({t:'OK',f:openChars}),false);
-      }});
-    });
-    if(unlockedSecret)b.push({t:'Equip Guardian (Secret)',f:function(){selectedSkin='Red Woods Guardian';equippedWeapon='Admin Soul Blade (Any Skin)';save();openChars();}});
-    b.push({t:'Close',f:closeDlg});
-    dialog('Characters (Coins: '+coins+')','Skin: '+selectedSkin+' | Weapon: '+equippedWeapon+'\nOwned: '+ownedChars.join(', '),b,false);
+var cv=document.getElementById('game-canvas'),cx=cv.getContext('2d'),keys={},pl={x:0,z:0,a:0,c:false,t:false,b:false},ents=new Array(),cps=0,totCp=3,sTime=45,stun=0,swTurn=false;
+document.addEventListener('keydown',function(e){
+  keys[e.code]=true;if(!active)return;
+  if(e.code==='KeyP'||e.code==='Escape')pauseGame();
+  if(e.code==='KeyC')pl.c=!pl.c;
+  if(e.code==='KeyE'){
+    var nt=ents.some(function(o){return o.tp==='tree'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
+    var nb=ents.some(function(o){return o.tp==='bush'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
+    if(nt){pl.t=!pl.t;pl.b=false;}else if(nb){pl.b=!pl.b;pl.t=false;}else{pl.t=false;pl.b=false;}
+    if((pl.t||pl.b)&&!questsDone.hide){questsDone.hide=true;coins+=25;save();document.getElementById('story-banner').textContent='QUEST COMPLETE: Hide/Climb (+25c)!';}
   }
-  document.getElementById('btn-chars').onclick=function(){clickSfx();openChars();};
+  if(e.code==='KeyF'){clickSfx();stun=180;document.getElementById('story-banner').textContent='Used '+equippedWeapon+'! Monsters stunned!';}
+});
+document.addEventListener('keyup',function(e){keys[e.code]=false;});
 
-  document.getElementById('btn-quests').onclick=function(){
-    clickSfx();
-    var txt=(questsDone.crouch?'[DONE] ':'[OPEN] ')+'Crouch (C) past The Listener (+25c)\n'+(questsDone.hide?'[DONE] ':'[OPEN] ')+'Hide in bush or climb tree (E) (+25c)\n'+(questsDone.cp?'[DONE] ':'[OPEN] ')+'Beat Floor 1 (+50c)\n'+(questsDone.sudie?'[DONE] ':'[OPEN] ')+'Survive Sudie Halls (+60c)';
-    dialog('Play Story Quests',txt,new Array({t:'Close',f:closeDlg}),false);
-  };
-
-  var slide=0,slides=new Array(
-    {s:'pizza',t:'On a dark night, Jim wanted pizza at The Pizza Place... but something felt off. Everybody inside was smiling like their life depended on it.'},
-    {s:'portal',t:'One moment Jim was eating pizza - the next, a glowing portal opened beneath him and he fell straight through!'},
-    {s:'sign',t:'Jim landed beside a sign: "Welcome to The Red Woods." A stranger acted like a friend... (Watch out - they are a Skinwalker!)'},
-    {s:'tut',t:'Luke & Grant: "Use W/S to walk, A/D or Arrows to turn, C to crouch quietly past The Listener, E to hide/climb trees, and NEVER look away from Steve!"'}
-  );
-  function showSlide(i){
-    slide=i;var c=document.getElementById('cutscene-art'),cx=c.getContext('2d');
-    cx.fillStyle='#1f0303';cx.fillRect(0,0,680,300);cx.fillStyle='#fd7';cx.font='bold 24px Georgia';cx.textAlign='center';
-    if(slides[i].s==='pizza'){cx.fillText('THE PIZZA PLACE - CREEPY SMILES',340,150);}
-    else if(slides[i].s==='portal'){cx.strokeStyle='#f03';cx.lineWidth=6;cx.beginPath();cx.arc(340,150,80,0,Math.PI*2);cx.stroke();cx.fillText('FALLING THROUGH THE PORTAL',340,155);}
-    else if(slides[i].s==='sign'){cx.fillText('SIGN: "Welcome to The Red Woods"',340,150);}
-    else{cx.fillText('LUKE & GRANT TUTORIAL',340,150);}
-    document.getElementById('cutscene-text').textContent=slides[i].t;
-    document.getElementById('cutscene-next').textContent=i===3?'Start Floor 1':'Next';
-  }
-  document.getElementById('btn-play').onclick=function(){clickSfx();document.getElementById('title-screen').style.display='none';document.getElementById('cutscene-screen').style.display='flex';showSlide(0);};
-  document.getElementById('cutscene-next').onclick=function(){clickSfx();if(slide<3)showSlide(slide+1);else{document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);}};
-  document.getElementById('cutscene-skip').onclick=function(){clickSfx();document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);};
-
-  document.getElementById('btn-sudie').onclick=function(){
-    clickSfx();
-    dialog('SUDIE L. WILLIAMS TAG','Survive The Mother & her Children in the school hallways and classrooms for 45 seconds! (+60c)',new Array({t:'Enter Sudie Halls',f:function(){closeDlg();startLvl('sudie',1);}},{t:'Back',f:closeDlg}),false);
-  };
-
-  var paused=false,active=false,mode='story',floor=1;
-  function pauseGame(){
-    if(!active)return;clickSfx();paused=true;
-    dialog('PAUSED','Mode: '+(mode==='sudie'?'Sudie Halls':'Floor '+floor),new Array({t:'Resume',f:function(){paused=false;closeDlg();}},{t:'Restart',f:function(){closeDlg();startLvl(mode,floor);}},{t:'Main Menu',f:toMenu}),false);
-  }
-  document.getElementById('pause-btn').onclick=pauseGame;
-  document.getElementById('hud-restart-btn').onclick=function(){clickSfx();startLvl(mode,floor);};
-  function toMenu(){paused=false;active=false;closeDlg();document.getElementById('hud').style.display='none';document.getElementById('game-canvas').style.display='none';document.getElementById('title-screen').style.display='flex';updateUI();}
-
-  var cv=document.getElementById('game-canvas'),cx=cv.getContext('2d'),keys={},pl={x:0,z:0,a:0,c:false,t:false,b:false},ents=new Array(),cps=0,totCp=3,sTime=45,stun=0,swTurn=false;
-  document.addEventListener('keydown',function(e){
-    keys[e.code]=true;if(!active)return;
-    if(e.code==='KeyP'||e.code==='Escape')pauseGame();
-    if(e.code==='KeyC')pl.c=!pl.c;
-    if(e.code==='KeyE'){
-      var nt=ents.some(function(o){return o.tp==='tree'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
-      var nb=ents.some(function(o){return o.tp==='bush'&&Math.hypot(o.x-pl.x,o.z-pl.z)<2.6;});
-      if(nt){pl.t=!pl.t;pl.b=false;}else if(nb){pl.b=!pl.b;pl.t=false;}else{pl.t=false;pl.b=false;}
-      if((pl.t||pl.b)&&!questsDone.hide){questsDone.hide=true;coins+=25;save();document.getElementById('story-banner').textContent='QUEST COMPLETE: Hide/Climb (+25c)!';}
+function startLvl(m,fl){
+  mode=m;floor=fl;
+  document.getElementById('title-screen').style.display='none';cv.style.display='block';document.getElementById('hud').style.display='block';
+  document.getElementById('skin-label').textContent=selectedSkin;document.getElementById('weapon-name').textContent=equippedWeapon;updateUI();
+  pl={x:0,z:0,a:0,c:false,t:false,b:false};cps=0;sTime=45;stun=0;swTurn=false;ents=new Array();
+  if(m==='sudie'){
+    document.getElementById('level-label').textContent='SUDIE L. WILLIAMS TAG';
+    for(var z=6;z<=54;z+=8){
+      ents.push({tp:'wall',x:-5.5,z:z,col:'#2b2222',w:1.5,h:1.2},{tp:'wall',x:5.5,z:z,col:'#2b2222',w:1.5,h:1.2});
+      ents.push({tp:'door',nm:'ROOM '+(100+z),x:-4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95},{tp:'door',nm:'ROOM '+(200+z),x:4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95});
+      if(z%16===6)ents.push({tp:'ban',nm:'SUDIE L. WILLIAMS TAG',x:0,z:z+4,col:'#800',w:3.4,h:0.35});
+      ents.push({tp:'bush',x:-3.2,z:z+1,col:'#1a3a2a',w:1.5,h:0.5});
     }
-    if(e.code==='KeyF'){clickSfx();stun=180;document.getElementById('story-banner').textContent='Used '+equippedWeapon+'! Monsters stunned!';}
-  });
-  document.addEventListener('keyup',function(e){keys[e.code]=false;});
-
-  function startLvl(m,fl){
-    mode=m;floor=fl;
-    document.getElementById('title-screen').style.display='none';cv.style.display='block';document.getElementById('hud').style.display='block';
-    document.getElementById('skin-label').textContent=selectedSkin;document.getElementById('weapon-name').textContent=equippedWeapon;updateUI();
-    pl={x:0,z:0,a:0,c:false,t:false,b:false};cps=0;sTime=45;stun=0;swTurn=false;ents=new Array();
-    if(m==='sudie'){
-      document.getElementById('level-label').textContent='SUDIE L. WILLIAMS TAG';
-      for(var z=6;z<=54;z+=8){
-        ents.push({tp:'wall',x:-5.5,z:z,col:'#2b2222',w:1.5,h:1.2},{tp:'wall',x:5.5,z:z,col:'#2b2222',w:1.5,h:1.2});
-        ents.push({tp:'door',nm:'ROOM '+(100+z),x:-4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95},{tp:'door',nm:'ROOM '+(200+z),x:4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95});
-        if(z%16===6)ents.push({tp:'ban',nm:'SUDIE L. WILLIAMS TAG',x:0,z:z+4,col:'#800',w:3.4,h:0.35});
-        ents.push({tp:'bush',x:-3.2,z:z+1,col:'#1a3a2a',w:1.5,h:0.5});
-      }
-      ents.push({tp:'mother',nm:'THE MOTHER',x:0,z:32,col:'#590026',w:2.5,h:0.85});
-      for(var ch=0;ch<4;ch++)ents.push({tp:'child',nm:'MOTHERS CHILD',x:-3+ch*2,z:22+ch*3,col:'#914',w:0.8,h:0.4});
-      document.getElementById('story-banner').textContent='SUDIE L. WILLIAMS TAG: Survive The Mother & her Children until sunrise!';
+    ents.push({tp:'mother',nm:'THE MOTHER',x:0,z:32,col:'#590026',w:2.5,h:0.85});
+    for(var ch=0;ch<4;ch++)ents.push({tp:'child',nm:'MOTHERS CHILD',x:-3+ch*2,z:22+ch*3,col:'#914',w:0.8,h:0.4});
+    document.getElementById('story-banner').textContent='SUDIE L. WILLIAMS TAG: Survive The Mother & her Children until sunrise!';
+  }else{
+    document.getElementById('level-label').textContent='Floor '+fl+'/3';totCp=2+fl;
+    document.getElementById('cp-count').textContent='0/'+totCp+' Checkpoints';
+    for(var i=0;i<40;i++){
+      var tx=(Math.random()-0.5)*70,tz=(Math.random()-0.5)*70;if(Math.hypot(tx,tz)<5)continue;
+      ents.push({tp:'tree',x:tx,z:tz,col:'#2b0505',w:1.4,h:1});
+      if(i%2===0)ents.push({tp:'bush',x:tx+2.2,z:tz,col:'#0d3b0d',w:1.8,h:0.45});
+    }
+    for(var k=0;k<totCp;k++)ents.push({tp:'cp',x:(k%2===0?1:-1)*(k*8),z:14+k*11,col:'#fa0',w:0.8,h:0.6,act:true});
+    if(fl===1){
+      ents.push({tp:'steve',nm:'STEVE',x:7,z:12,col:'#7a4928',w:0.9,h:0.45},{tp:'list',nm:'THE LISTENER',x:-9,z:16,col:'#999',w:0.7,h:0.95},{tp:'sw',nm:'FRIEND?',x:-3,z:6,col:'#2b5',w:0.9,h:0.75});
+    }else if(fl===2){
+      ents.push({tp:'mimic',nm:'THE MIMIC',x:10,z:18,col:'#27c',w:0.9,h:0.75,tw:false},{tp:'list',nm:'THE LISTENER',x:8,z:26,col:'#999',w:0.7,h:0.95});
+      for(var cr=0;cr<3;cr++)ents.push({tp:'crawl',nm:'CRAWLER',x:-6+cr*3,z:20,col:'#c22',w:0.7,h:0.3});
     }else{
-      document.getElementById('level-label').textContent='Floor '+fl+'/3';totCp=2+fl;
-      document.getElementById('cp-count').textContent='0/'+totCp+' Checkpoints';
-      for(var i=0;i<40;i++){
-        var tx=(Math.random()-0.5)*70,tz=(Math.random()-0.5)*70;if(Math.hypot(tx,tz)<5)continue;
-        ents.push({tp:'tree',x:tx,z:tz,col:'#2b0505',w:1.4,h:1});
-        if(i%2===0)ents.push({tp:'bush',x:tx+2.2,z:tz,col:'#0d3b0d',w:1.8,h:0.45});
+      ents.push({tp:'mother',nm:'THE MOTHER',x:0,z:26,col:'#590026',w:2.5,h:0.85},{tp:'steve',nm:'STEVE',x:-9,z:18,col:'#7a4928',w:0.9,h:0.45},{tp:'mimic',nm:'THE MIMIC',x:11,z:22,col:'#27c',w:0.9,h:0.75,tw:false});
+    }
+    document.getElementById('story-banner').textContent='Floor '+fl+': Reach all '+totCp+' glowing Checkpoints!';
+  }
+  active=true;paused=false;lastT=performance.now();requestAnimationFrame(loop);
+}
+
+var lastT=performance.now();
+function loop(now){
+  if(!active)return;requestAnimationFrame(loop);
+  var dt=(now-lastT)/1000;lastT=now;if(paused)return;
+  cv.width=window.innerWidth;cv.height=window.innerHeight;if(stun>0)stun--;
+  if(keys['ArrowLeft']||keys['KeyA'])pl.a-=0.045;
+  if(keys['ArrowRight']||keys['KeyD'])pl.a+=0.045;
+  var mv=false,sp=pl.c?0.06:0.145;
+  if(keys['KeyW']||keys['ArrowUp']){pl.x+=Math.sin(pl.a)*sp;pl.z+=Math.cos(pl.a)*sp;pl.t=false;pl.b=false;mv=true;}
+  if(keys['KeyS']||keys['ArrowDown']){pl.x-=Math.sin(pl.a)*sp;pl.z-=Math.cos(pl.a)*sp;pl.t=false;pl.b=false;mv=true;}
+  document.getElementById('player-state').textContent=pl.t?'In Tree':pl.b?'Hidden':pl.c?'Crouching':'Walking';
+
+  if(mode==='sudie'){
+    sTime-=dt;document.getElementById('cp-count').textContent=Math.max(0,Math.ceil(sTime))+'s left';
+    if(sTime<=0){paused=true;coins+=60;questsDone.sudie=true;save();dialog('SUNRISE!','Survived Sudie L. Williams TAG! (+60c)',new Array({t:'Lobby',f:toMenu}),false);return;}
+  }
+
+  for(var i=0;i<ents.length;i++){
+    var e=ents[i],dx=pl.x-e.x,dz=pl.z-e.z,d=Math.hypot(dx,dz);
+    if(e.tp==='cp'&&e.act&&d<2.2){
+      e.act=false;e.col='#320';cps++;coins+=15;save();
+      document.getElementById('cp-count').textContent=cps+'/'+totCp+' Checkpoints';
+      if(cps>=totCp){
+        paused=true;var rew=floor*40;coins+=rew;if(floor===1)questsDone.cp=true;save();
+        if(floor<3)dialog('FLOOR '+floor+' CLEARED!','Earned +'+rew+' Coins!',new Array({t:'Floor '+(floor+1),f:function(){closeDlg();startLvl('story',floor+1);}},{t:'Lobby',f:toMenu}),false);
+        else dialog('YOU ESCAPED!','Beat all 3 Floors! (+'+rew+'c)',new Array({t:'Lobby',f:toMenu}),false);
+        return;
       }
-      for(var k=0;k<totCp;k++)ents.push({tp:'cp',x:(k%2===0?1:-1)*(k*8),z:14+k*11,col:'#fa0',w:0.8,h:0.6,act:true});
-      if(fl===1){
-:tx,z:tz,col:'#2b0505',w:1.4,h:1});
-        if(i%2===0)ents.push({tp:'bush',x:tx+2.2,z:tz,col:'#0d3b0d',w:1.8,h:0.45});
-      }
-      for(var k=0;k<totCp;k++)ents.push({tp:'cp',x:(k%2===0?1:-1)*(k*8),z:14+k*11,col:'#fa0',w:0.8,h:0.6,act:true});
-      if(fl===1){
+    }
+    if(stun===0&&!pl.b){
+      if(e.tp==='steve'){var ang=Math.atan2(e.x-pl.x,e.z-pl.z),df=Math.abs(Math.atan2(Math.sin(ang-pl.a),Math.cos(ang-pl.a)));if(df>0.65&&d>1.2){e.x+=(dx/d)*0.06;e.z+=(dz/d)*0.06;}}
+      if(e.tp==='list'){if(d<8&&pl.c&&!questsDone.crouch){questsDone.crouch=true;coins+=25;save();}if(mv&&!pl.c&&!pl.t){e.x+=(dx/d)*0.065;e.z+=(dz/d)*0.065;}}
+      if(e.tp==='mother'&&!pl.t){e.x+=(dx/d)*0.036;e.z+=(dz/d)*0.036;}
+      if(e.tp==='child'&&!pl.t){e.x+=(dx/d)*0.055;e.z+=(dz/d)*0.055;}
+      if(e.tp==='mimic'){if(d<10)e.tw=true;if(e.tw&&!pl.t){e.col='#f06';e.nm='TWEAKING MIMIC!';e.x+=(dx/d)*0.065+(Math.random()-0.5)*0.25;e.z+=(dz/d)*0.065;}}
+      if(e.tp==='sw'&&cps>=1){swTurn=true;e.col='#f11';e.nm='SKINWALKER!';if(!pl.t){e.x+=(dx/d)*0.06;e.z+=(dz/d)*0.06;}}
+      if(e.tp==='crawl'){e.x+=(dx/d)*0.052;e.z+=(dz/d)*0.052;}
+      var mon=(e.tp==='steve'||e.tp==='list'||e.tp==='mother'||e.tp==='child'||(e.tp==='mimic'&&e.tw)||(e.tp==='sw'&&swTurn)||e.tp==='crawl');
+      if(mon&&!pl.t&&d<1.3){paused=true;dialog('CAUGHT!',e.nm+' caught '+selectedSkin+'!',new Array({t:'Restart',f:function(){closeDlg();startLvl(mode,floor);}},{t:'Main Menu',f:toMenu}),false);return;}
+    }
+  }
+
+  var W=cv.width,H=cv.height,hor=H*(pl.t?0.68:(pl.c?0.42:0.5));
+  cx.fillStyle=mode==='sudie'?'#1a1418':'#260000';cx.fillRect(0,0,W,hor);
+  cx.fillStyle=mode==='sudie'?'#2a2222':'#140303';cx.fillRect(0,hor,W,H-hor);
+
+  var rl=ents.map(function(e){var rx=e.x-pl.x,rz=e.z-pl.z,d=Math.hypot(rx,rz),a=Math.atan2(rx,rz)-pl.a;a=Math.atan2(Math.sin(a),Math.cos(a));return{e:e,d:d,a:a};}).filter(function(it){return it.d>0.4&&it.d<44&&Math.abs(it.a)<1.1;});
+  rl.sort(function(a,b){return b.d-a.d;});
+  for(var r=0;r<rl.length;r++){
+    var it=rl[r],ent=it.e,sx=W*0.5+Math.tan(it.a)*(W*0.65),sc=(H*0.7)/it.d,ow=ent.w*sc,oh=ent.h*sc*1.6,ty=hor-oh*0.65;
+    cx.fillStyle=ent.col;cx.fillRect(sx-ow/2,ty,ow,oh);
+    if(ent.tp==='ban'){cx.fillStyle='#fff';cx.font='bold 14px Georgia';cx.textAlign='center';cx.fillText('SUDIE L. WILLIAMS TAG',sx,ty+oh*0.6);}
+    else if(ent.nm||ent.tp==='cp'){
+      cx.fillStyle=ent.tp==='cp'?'#fe5':'#f22';
+      if(ent.nm&&ent.tp!=='door'){cx.fillRect(sx-ow*0.22,ty+oh*0.2,ow*0.14,ow*0.14);cx.fillRect(sx+ow*0.08,ty+oh*0.2,ow*0.14,ow*0.14);}
+      cx.font='bold 12px Georgia';cx.textAlign='center';cx.fillText(ent.tp==='cp'?'CHECKPOINT':ent.nm,sx,ty-5);
+    }
+  }
+  if(pl.b){cx.fillStyle='rgba(10,45,10,0.55)';cx.fillRect(0,0,W,H);}
+}
+</script>
+</body>
+</html>
