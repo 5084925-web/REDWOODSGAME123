@@ -96,7 +96,6 @@ body,html{width:100%;height:100%;overflow:hidden;background:#040000;color:#fdd}
   </div>
 </div>
 <script>
-
 var bgC=document.getElementById('bg-trees'),bgX=bgC.getContext('2d');
 function drawTrees(){
   bgC.width=window.innerWidth;bgC.height=window.innerHeight;
@@ -158,7 +157,6 @@ function dialog(title,msg,btns,inp){
 function closeDlg(){document.getElementById('modal').style.display='none';}
 function fs(){clickSfx();if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen().catch(function(){});}
 document.getElementById('btn-fullscreen').onclick=fs;document.getElementById('hud-fs-btn').onclick=fs;
-
 document.getElementById('btn-settings').onclick=function(){
   clickSfx();
   dialog('Settings & Admin Code','Enter Admin Code ("Luke and Grant") for hidden character & universal weapon for ANY skin:',new Array(
@@ -235,8 +233,16 @@ function showSlide(i){
     cx.fillStyle='#fff';cx.font='bold 18px Georgia';cx.fillText('LUKE',242,92);cx.fillText('GRANT',457,92);
   }
   document.getElementById('cutscene-text').textContent=slides[i].t;
-### BOX 3 (Middle-Bottom: Hyper-Realistic Monster Anatomy & Level Spawner)
-```javascript
+  document.getElementById('cutscene-next').textContent=i===3?'Start Floor 1':'Next';
+}
+document.getElementById('btn-play').onclick=function(){clickSfx();document.getElementById('title-screen').style.display='none';document.getElementById('cutscene-screen').style.display='flex';showSlide(0);};
+document.getElementById('cutscene-next').onclick=function(){clickSfx();if(slide<3)showSlide(slide+1);else{document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);}};
+document.getElementById('cutscene-skip').onclick=function(){clickSfx();document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);};
+
+document.getElementById('btn-sudie').onclick=function(){
+  clickSfx();
+  dialog('SUDIE L. WILLIAMS TAG','Survive The Mother & her Children in the school hallways and classrooms for 45 seconds! (+60c)',new Array({t:'Enter Sudie Halls',f:function(){closeDlg();startLvl('sudie',1);}},{t:'Back',f:closeDlg}),false);
+};
 var paused=false,active=false,mode='story',floor=1;
 function pauseGame(){
   if(!active)return;clickSfx();paused=true;
@@ -264,7 +270,6 @@ document.addEventListener('keyup',function(e){keys[e.code]=false;});
 function drawRealisticEntity(cx,ent,sx,ty,ow,oh,dist){
   var shade=Math.max(0.08,1-dist/40);
   cx.save();
-  // Ground Contact Shadow
   cx.fillStyle='rgba(0,0,0,0.65)';
   cx.beginPath();cx.ellipse(sx,ty+oh,ow*0.65,oh*0.09,0,0,Math.PI*2);cx.fill();
 
@@ -272,7 +277,6 @@ function drawRealisticEntity(cx,ent,sx,ty,ow,oh,dist){
     var g=cx.createLinearGradient(sx-ow/2,ty,sx+ow/2,ty);
     g.addColorStop(0,'#060101');g.addColorStop(0.3,'#2e0707');g.addColorStop(0.55,'#190303');g.addColorStop(1,'#040000');
     cx.fillStyle=g;cx.fillRect(sx-ow/2,ty,ow,oh);
-    // Bark fissures
     cx.strokeStyle='#050000';cx.lineWidth=Math.max(1,ow*0.04);
     cx.beginPath();cx.moveTo(sx-ow*0.15,ty+oh*0.1);cx.lineTo(sx-ow*0.1,ty+oh*0.9);cx.moveTo(sx+ow*0.12,ty+oh*0.2);cx.lineTo(sx+ow*0.08,ty+oh*0.85);cx.stroke();
     cx.fillStyle='#120101';cx.beginPath();cx.arc(sx,ty,ow*2.1,0,Math.PI*2);cx.fill();
@@ -286,7 +290,6 @@ function drawRealisticEntity(cx,ent,sx,ty,ow,oh,dist){
     cx.fillStyle=lg;cx.beginPath();cx.arc(sx,ty+oh*0.3,ow*1.7,0,Math.PI*2);cx.fill();
     cx.fillStyle=ent.act?'#ffd24c':'#291a00';cx.fillRect(sx-ow*0.18,ty+oh*0.2,ow*0.36,oh*0.8);
   }else if(ent.tp==='mother'){
-    // Bloated Slug Torso + Glistening Highlight + Reaching Claws
     var mg=cx.createRadialGradient(sx-ow*0.1,ty+oh*0.45,ow*0.08,sx,ty+oh*0.6,ow*0.65);
     mg.addColorStop(0,'#8f2447');mg.addColorStop(0.55,'#4a0b20');mg.addColorStop(1,'#170208');
     cx.fillStyle=mg;cx.beginPath();cx.ellipse(sx,ty+oh*0.68,ow*0.58,oh*0.36,0,0,Math.PI*2);cx.fill();
@@ -295,33 +298,28 @@ function drawRealisticEntity(cx,ent,sx,ty,ow,oh,dist){
     cx.beginPath();cx.moveTo(sx-ow*0.35,ty+oh*0.48);cx.lineTo(sx-ow*0.92,ty+oh*0.22);cx.moveTo(sx+ow*0.35,ty+oh*0.48);cx.lineTo(sx+ow*0.92,ty+oh*0.22);cx.stroke();
     cx.fillStyle='#ff1a40';cx.beginPath();cx.arc(sx-ow*0.09,ty+oh*0.3,ow*0.045,0,Math.PI*2);cx.arc(sx+ow*0.09,ty+oh*0.3,ow*0.045,0,Math.PI*2);cx.fill();
   }else if(ent.tp==='steve'){
-    // Rotted Teddy Bear with Holes, Stuffing & Glowing Red Eye
     var sg2=cx.createRadialGradient(sx,ty+oh*0.4,ow*0.05,sx,ty+oh*0.5,ow*0.45);
     sg2.addColorStop(0,'#6e4324');sg2.addColorStop(1,'#291609');
     cx.fillStyle=sg2;
     cx.beginPath();cx.arc(sx-ow*0.28,ty+oh*0.18,ow*0.15,0,Math.PI*2);cx.arc(sx+ow*0.28,ty+oh*0.18,ow*0.15,0,Math.PI*2);cx.fill();
     cx.beginPath();cx.arc(sx,ty+oh*0.36,ow*0.32,0,Math.PI*2);cx.fill();
     cx.fillRect(sx-ow*0.34,ty+oh*0.56,ow*0.68,oh*0.44);
-    // Rotted holes + stuffing
     cx.fillStyle='#120702';cx.beginPath();cx.arc(sx+ow*0.14,ty+oh*0.72,ow*0.11,0,Math.PI*2);cx.fill();
     cx.fillStyle='#cbbba0';cx.beginPath();cx.arc(sx+ow*0.16,ty+oh*0.74,ow*0.05,0,Math.PI*2);cx.fill();
     cx.fillStyle='#ff0000';cx.beginPath();cx.arc(sx-ow*0.12,ty+oh*0.33,ow*0.05,0,Math.PI*2);cx.fill();
     cx.fillStyle='#000';cx.beginPath();cx.arc(sx+ow*0.12,ty+oh*0.33,ow*0.05,0,Math.PI*2);cx.fill();
   }else if(ent.tp==='list'){
-    // Tall Skinny Blind Creature Covered in Bleeding Cuts
     cx.fillStyle='#7d6d67';cx.fillRect(sx-ow*0.16,ty+oh*0.14,ow*0.32,oh*0.86);
     cx.beginPath();cx.arc(sx,ty+oh*0.11,ow*0.19,0,Math.PI*2);cx.fill();
     cx.strokeStyle='#7a0000';cx.lineWidth=Math.max(1.5,ow*0.03);
     cx.beginPath();cx.moveTo(sx-ow*0.14,ty+oh*0.26);cx.lineTo(sx+ow*0.14,ty+oh*0.42);cx.moveTo(sx+ow*0.12,ty+oh*0.54);cx.lineTo(sx-ow*0.12,ty+oh*0.7);cx.moveTo(sx-ow*0.1,ty+oh*0.78);cx.lineTo(sx+ow*0.1,ty+oh*0.9);cx.stroke();
   }else if(ent.tp==='crawl'){
-    // Tiny Crawling Humanoid with Sharp Teeth
     cx.fillStyle='#8f2b2b';cx.beginPath();cx.ellipse(sx,ty+oh*0.76,ow*0.46,oh*0.21,0,0,Math.PI*2);cx.fill();
     cx.fillStyle='#fff';cx.fillRect(sx-ow*0.16,ty+oh*0.76,ow*0.06,oh*0.08);cx.fillRect(sx-ow*0.03,ty+oh*0.76,ow*0.06,oh*0.08);cx.fillRect(sx+ow*0.1,ty+oh*0.76,ow*0.06,oh*0.08);
     cx.fillStyle='#f00';cx.fillRect(sx-ow*0.18,ty+oh*0.66,ow*0.07,ow*0.07);cx.fillRect(sx+ow*0.11,ty+oh*0.66,ow*0.07,ow*0.07);
   }else{
     cx.fillStyle=ent.col;cx.fillRect(sx-ow/2,ty,ow,oh);
     if(ent.tp==='sw'&&swTurn){
-      // Sharp elongated fingers
       cx.strokeStyle='#ff2222';cx.lineWidth=2;
       cx.beginPath();cx.moveTo(sx-ow*0.5,ty+oh*0.5);cx.lineTo(sx-ow*0.85,ty+oh*0.85);cx.moveTo(sx+ow*0.5,ty+oh*0.5);cx.lineTo(sx+ow*0.85,ty+oh*0.85);cx.stroke();
     }
@@ -333,8 +331,6 @@ function drawRealisticEntity(cx,ent,sx,ty,ow,oh,dist){
   cx.fillStyle='rgba(0,0,0,'+(1-shade)+')';cx.fillRect(sx-ow,ty-20,ow*2,oh+30);
   cx.restore();
 }
-
-
 function startLvl(m,fl){
   mode=m;floor=fl;
   document.getElementById('title-screen').style.display='none';cv.style.display='block';document.getElementById('hud').style.display='block';
@@ -432,7 +428,6 @@ function loop(now){
   gg.addColorStop(0,mode==='sudie'?'#1a1515':'#140101');gg.addColorStop(1,'#020000');
   cx.fillStyle=gg;cx.fillRect(0,hor,W,H-hor);
 
-  // Textured Ground Scanlines
   cx.fillStyle='rgba(0,0,0,0.28)';
   for(var gy=hor+6;gy<H;gy+=14){cx.fillRect(0,gy,W,3);}
 
@@ -443,21 +438,18 @@ function loop(now){
     drawRealisticEntity(cx,ent,sx,ty,ow,oh,it.d);
   }
 
-  // Drifting Volumetric Fog Layers
   cx.fillStyle=mode==='sudie'?'rgba(180,180,190,0.04)':'rgba(120,10,10,0.06)';
   for(var f=0;f<4;f++){
     var fx=((fogOff*(1+f*0.3)+f*240)%(W+300))-150;
     cx.beginPath();cx.ellipse(fx,hor+f*25,220,38,0,0,Math.PI*2);cx.fill();
   }
 
-  // Dynamic Flashlight Beam + Danger Vignette
   var vig=cx.createRadialGradient(W/2+Math.sin(bob)*6,H/2+bobY,W*0.09,W/2,H/2,W*0.62);
   vig.addColorStop(0,'rgba(255,248,225,0.09)');
   vig.addColorStop(0.5,'rgba(0,0,0,0.52)');
   vig.addColorStop(1,nearestMon<7?'rgba(150,0,0,0.92)':'rgba(0,0,0,0.95)');
   cx.fillStyle=vig;cx.fillRect(0,0,W,H);
 
-  // Subtle Camera Film Grain
   cx.fillStyle='rgba(255,255,255,0.025)';
   for(var n=0;n<60;n++){cx.fillRect(Math.random()*W,Math.random()*H,2,2);}
 
