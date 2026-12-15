@@ -8,29 +8,30 @@
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: Georgia, serif; }
   body, html { width: 100%; height: 100%; overflow: hidden; background: #140000; color: #ffdddd; }
 
-  /* RED WOODS TITLE SCREEN */
+  /* TITLE SCREEN */
   #title-screen {
     position: fixed; inset: 0; z-index: 10;
     background: radial-gradient(circle at 50% 45%, #a80000 0%, #3d0000 65%, #120000 100%);
     display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
   }
-  #bg-trees {
-    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-  }
-  #title-photo {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 1;
-  }
+  #bg-trees { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  #title-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 1; }
 
   .top-bar { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-  .top-row { display: flex; gap: 12px; }
+  .top-row { display: flex; gap: 12px; align-items: center; }
   .menu-btn {
-    background: rgba(110, 0, 0, 0.88); color: #ffcccc; border: 2px solid #590000;
+    background: rgba(110, 0, 0, 0.9); color: #ffcccc; border: 2px solid #590000;
     padding: 10px 22px; border-radius: 12px; font-size: 20px; font-weight: bold; cursor: pointer;
     text-shadow: 2px 2px 4px #000; box-shadow: 0 4px 12px rgba(0,0,0,0.7);
     transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
   }
   .menu-btn:hover { background: #b30000; box-shadow: 0 0 22px #ff2222; transform: scale(1.06); }
-  .menu-btn:active { transform: scale(0.92); }
+  .menu-btn:active { transform: scale(0.91); }
+
+  #lobby-wallet {
+    background: rgba(20, 0, 0, 0.85); border: 2px solid #990000; padding: 10px 16px;
+    border-radius: 12px; font-size: 18px; color: #ffdd77; font-weight: bold;
+  }
 
   .center-area { position: relative; z-index: 3; text-align: center; margin-top: -15px; }
   .game-title {
@@ -48,14 +49,27 @@
   }
   .bottom-bar .menu-btn { font-size: clamp(16px, 2.2vw, 24px); padding: 12px 26px; }
 
-  /* POPUP WINDOWS */
+  /* CUTSCENE OVERLAY */
+  #cutscene-screen {
+    display: none; position: fixed; inset: 0; z-index: 30; background: #090000;
+    flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+  }
+  #cutscene-art {
+    width: 680px; max-width: 94%; height: 320px; border: 3px solid #990000; border-radius: 14px;
+    background: #1a0303; margin-bottom: 20px; box-shadow: 0 0 35px #ff000055;
+  }
+  #cutscene-text {
+    max-width: 720px; font-size: 20px; line-height: 1.55; margin-bottom: 22px; min-height: 95px;
+  }
+
+  /* POPUP MODALS */
   .modal {
     display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
     z-index: 50; align-items: center; justify-content: center;
   }
   .modal-box {
     background: #1c0404; border: 3px solid #990000; border-radius: 14px;
-    padding: 24px; width: 460px; max-width: 92%; text-align: center;
+    padding: 24px; width: 490px; max-width: 94%; text-align: center;
     box-shadow: 0 0 40px #ff000066;
   }
   .modal-box h2 { color: #ff3b3b; margin-bottom: 12px; font-size: 26px; }
@@ -63,11 +77,11 @@
   .modal-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .ui-btn {
     background: #5c0000; color: #fff; border: 2px solid #ff3b3b;
-    padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px;
+    padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 15px;
     transition: transform 0.1s, background 0.2s;
   }
   .ui-btn:hover { background: #940000; transform: scale(1.06); }
-  .ui-btn:active { transform: scale(0.92); }
+  .ui-btn:active { transform: scale(0.91); }
   #admin-input {
     display: none; padding: 10px; width: 82%; border-radius: 6px; border: 2px solid #8a0000;
     background: #0d0000; color: #fff; font-size: 16px; margin: 0 auto 14px auto; text-align: center;
@@ -80,8 +94,10 @@
   .hud-btn {
     background: #4a0000; color: white; border: 2px solid #ff2a2a;
     padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold;
+    transition: transform 0.1s, background 0.2s;
   }
-  .hud-btn:hover { background: #850000; }
+  .hud-btn:hover { background: #850000; transform: scale(1.05); }
+  .hud-btn:active { transform: scale(0.91); }
   #status-bar {
     position: absolute; top: 15px; left: 15px; background: rgba(20,0,0,0.85);
     padding: 10px 15px; border-radius: 8px; border: 1px solid #900; font-size: 14px; line-height: 1.5;
@@ -99,6 +115,7 @@
 </head>
 <body>
 
+<!-- TITLE SCREEN -->
 <div id="title-screen">
   <canvas id="bg-trees"></canvas>
   <img id="title-photo" src="title.png" onerror="this.style.display='none'" alt="">
@@ -107,6 +124,7 @@
     <div class="top-row">
       <button class="menu-btn" id="btn-music">MUSIC: OFF</button>
       <button class="menu-btn" id="btn-settings">SETTINGS</button>
+      <div id="lobby-wallet">Coins: 50</div>
     </div>
     <button class="menu-btn" id="btn-fullscreen">FULL SCREEN</button>
   </div>
@@ -124,13 +142,26 @@
   </div>
 </div>
 
+<!-- CUTSCENE SCREEN -->
+<div id="cutscene-screen">
+  <canvas id="cutscene-art" width="680" height="320"></canvas>
+  <div id="cutscene-text"></div>
+  <div class="modal-buttons">
+    <button class="ui-btn" id="cutscene-next">Next</button>
+    <button class="ui-btn" id="cutscene-skip">Skip to Game</button>
+  </div>
+</div>
+
+<!-- 3D GAME CANVAS & HUD -->
 <canvas id="game-canvas"></canvas>
 <div id="hud">
   <div id="status-bar">
-    Coins: <span id="coin-count">50</span> | Goal: <span id="cp-count">0/3 Checkpoints</span><br>
-    State: <span id="player-state">Walking</span> | Weapon: <span id="weapon-name">Flashlight</span>
+    Floor/Mode: <span id="level-label">Floor 1</span> | Coins: <span id="coin-count">50</span><br>
+    Goal: <span id="cp-count">0/3 Checkpoints</span> | State: <span id="player-state">Walking</span><br>
+    Skin: <span id="skin-label">Jim</span> | Weapon: <span id="weapon-name">Flashlight</span>
   </div>
   <div id="top-controls">
+    <button class="hud-btn" id="hud-restart-btn">RESTART</button>
     <button class="hud-btn" id="hud-fs-btn">FULL SCREEN</button>
     <button class="hud-btn" id="pause-btn">PAUSE (P)</button>
   </div>
@@ -140,6 +171,7 @@
   <div id="story-banner">Welcome to The Red Woods...</div>
 </div>
 
+<!-- MODAL DIALOG -->
 <div id="modal" class="modal">
   <div class="modal-box">
     <h2 id="modal-title">Title</h2>
@@ -151,7 +183,7 @@
 
 <script>
 (function() {
-  // Draw Red Woods silhouette trees on title screen background
+  // Draw Red Woods silhouette background
   var bgCanvas = document.getElementById('bg-trees');
   var bgCtx = bgCanvas.getContext('2d');
   function drawTitleTrees() {
@@ -170,81 +202,37 @@
   drawTitleTrees();
   window.addEventListener('resize', drawTitleTrees);
 
-  // Game State
+  // SAVE DATA & PROGRESSION
   var coins = parseInt(localStorage.getItem('rw_coins') || '50', 10);
   var unlockedSecret = localStorage.getItem('rw_secret') === 'true';
+  var ownedChars = JSON.parse(localStorage.getItem('rw_chars') || '["Jim"]');
   var equippedWeapon = localStorage.getItem('rw_weapon') || 'Flashlight';
   var selectedSkin = localStorage.getItem('rw_skin') || 'Jim';
-  var musicOn = false;
-  var audioCtx = null;
-  var droneOsc = null;
-  var isPaused = false;
-  var gameActive = false;
-  var sudieMode = false;
+  var questsDone = JSON.parse(localStorage.getItem('rw_quests') || '{"cp":false,"crouch":false,"hide":false,"sudie":false}');
+
+  function updateWalletUI() {
+    document.getElementById('lobby-wallet').textContent = 'Coins: ' + coins;
+    document.getElementById('coin-count').textContent = coins;
+  }
+  updateWalletUI();
 
   function saveProgress() {
     try {
       localStorage.setItem('rw_coins', String(coins));
       localStorage.setItem('rw_secret', String(unlockedSecret));
+      localStorage.setItem('rw_chars', JSON.stringify(ownedChars));
       localStorage.setItem('rw_weapon', equippedWeapon);
       localStorage.setItem('rw_skin', selectedSkin);
+      localStorage.setItem('rw_quests', JSON.stringify(questsDone));
     } catch (e) {}
+    updateWalletUI();
   }
 
-  function playClick() {
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(190, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(55, audioCtx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.08);
-    } catch (e) {}
-  }
+  // AUDIO & CREEPY DAISY BELL MUSIC BOX
+  var musicOn = false;
+  var audioCtx = null;
+  var daisyTimer = null;
+  var daisyStep = 0;
 
-  function openDialog(title, message, buttons, showInput) {
-    document.getElementById('modal-title').textContent = title;
-    document.getElementById('modal-body').textContent = message;
-    var inputEl = document.getElementById('admin-input');
-    inputEl.style.display = showInput ? 'block' : 'none';
-    if (showInput) inputEl.value = '';
-
-    var btnContainer = document.getElementById('modal-buttons');
-    btnContainer.innerHTML = '';
-    buttons.forEach(function(b) {
-      var btn = document.createElement('button');
-      btn.className = 'ui-btn';
-      btn.textContent = b.label;
-      btn.onclick = function() {
-        playClick();
-        b.action();
-      };
-      btnContainer.appendChild(btn);
-    });
-    document.getElementById('modal').style.display = 'flex';
-  }
-
-  function closeDialog() {
-    document.getElementById('modal').style.display = 'none';
-  }
-
-  // Music Button
-  document.getElementById('btn-music').onclick = function() {
-    playClick();
-    musicOn = !musicOn;
-    this.textContent = 'MUSIC: ' + (musicOn ? 'ON' : 'OFF');
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (musicOn && !droneOsc) {
-        droneOsc = audioCtx.createOscillator();
-        var g = audioCtx.createGain();
-        droneOsc.type = 'sawtooth';
-        droneOsc.frequency.value = 46;
-        g.gain.value = 0.04;
-        droneOsc.connect(g);
+  // Daisy Bell ("Daisy, Daisy, give me your answer do...")
+  var daisyNotes = [
