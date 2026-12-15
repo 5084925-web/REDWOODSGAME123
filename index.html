@@ -5,40 +5,40 @@
 <title>Welcome to the Red Woods</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;font-family:Georgia,serif}
-body,html{width:100%;height:100%;overflow:hidden;background:#140000;color:#fdd}
-#title-screen{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 45%,#a80000 0%,#3d0000 65%,#120000 100%);display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+body,html{width:100%;height:100%;overflow:hidden;background:#040000;color:#fdd}
+#title-screen{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 42%,#6b0000 0%,#1f0000 62%,#030000 100%);display:flex;flex-direction:column;justify-content:space-between;padding:22px}
 #bg-trees{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #title-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1}
 .top-bar,.center-area,.bottom-bar{position:relative;z-index:3}
 .top-bar{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .top-row{display:flex;gap:12px;align-items:center}
-.menu-btn{background:rgba(110,0,0,.9);color:#fcc;border:2px solid #590000;padding:10px 22px;border-radius:12px;font-size:20px;font-weight:bold;cursor:pointer;text-shadow:2px 2px 4px #000;transition:transform .12s,background .2s,box-shadow .2s}
-.menu-btn:hover{background:#b30000;box-shadow:0 0 22px #ff2222;transform:scale(1.06)}
+.menu-btn{background:linear-gradient(180deg,rgba(110,0,0,.92),rgba(40,0,0,.96));color:#fdd;border:2px solid #600;padding:10px 22px;border-radius:10px;font-size:19px;font-weight:bold;cursor:pointer;text-shadow:0 2px 8px #000;box-shadow:0 6px 20px rgba(0,0,0,.9);transition:transform .12s,box-shadow .2s,border-color .2s}
+.menu-btn:hover{border-color:#ff3333;box-shadow:0 0 28px rgba(255,20,20,.9);transform:scale(1.06)}
 .menu-btn:active{transform:scale(.91)}
-#lobby-wallet{background:rgba(20,0,0,.85);border:2px solid #900;padding:10px 16px;border-radius:12px;font-size:18px;color:#fd7;font-weight:bold}
+#lobby-wallet{background:rgba(12,0,0,.9);border:2px solid #700;padding:10px 16px;border-radius:10px;font-size:18px;color:#fd7;font-weight:bold;box-shadow:0 4px 15px #000}
 .center-area{text-align:center;margin-top:-15px}
-.game-title{font-size:clamp(28px,5vw,58px);color:#120000;letter-spacing:3px;text-shadow:0 0 14px #ff1a1a,0 0 5px #f00;font-weight:bold;margin-bottom:24px}
-#btn-play{font-size:clamp(24px,3.5vw,36px);padding:16px 46px;background:rgba(125,0,0,.92);border:2px solid #ff2a2a}
+.game-title{font-size:clamp(30px,5.2vw,60px);color:#120000;letter-spacing:4px;text-shadow:0 0 20px #ff1a1a,0 0 6px #f00;font-weight:bold;margin-bottom:24px}
+#btn-play{font-size:clamp(24px,3.5vw,36px);padding:16px 48px;border:2px solid #ff3333}
 .bottom-bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;padding-bottom:12px}
-#cutscene-screen{display:none;position:fixed;inset:0;z-index:30;background:#090000;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-#cutscene-art{width:680px;max-width:94%;height:300px;border:3px solid #900;border-radius:14px;background:#1a0303;margin-bottom:18px}
-#cutscene-text{max-width:720px;font-size:20px;line-height:1.5;margin-bottom:20px;min-height:90px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;align-items:center;justify-content:center}
-.modal-box{background:#1c0404;border:3px solid #900;border-radius:14px;padding:24px;width:490px;max-width:94%;text-align:center;box-shadow:0 0 40px #ff000066}
-.modal-box h2{color:#ff3b3b;margin-bottom:12px;font-size:26px}
+#cutscene-screen{display:none;position:fixed;inset:0;z-index:30;background:#030000;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#cutscene-art{width:700px;max-width:94%;height:310px;border:2px solid #700;border-radius:12px;background:#0f0101;margin-bottom:18px;box-shadow:0 0 50px rgba(255,0,0,.4)}
+#cutscene-text{max-width:720px;font-size:20px;line-height:1.55;margin-bottom:20px;min-height:90px;text-shadow:0 2px 6px #000}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;align-items:center;justify-content:center}
+.modal-box{background:linear-gradient(180deg,#1a0202,#080000);border:2px solid #800;border-radius:14px;padding:24px;width:490px;max-width:94%;text-align:center;box-shadow:0 0 55px rgba(255,0,0,.5)}
+.modal-box h2{color:#ff3b3b;margin-bottom:12px;font-size:26px;text-shadow:0 0 12px #900}
 .modal-body{margin-bottom:16px;line-height:1.5;font-size:16px;white-space:pre-line}
 .modal-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.ui-btn{background:#5c0000;color:#fff;border:2px solid #ff3b3b;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:15px}
+.ui-btn{background:linear-gradient(180deg,#6e0000,#360000);color:#fff;border:2px solid #ff3b3b;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:15px}
 .ui-btn:hover{background:#940000}
-#admin-input{display:none;padding:10px;width:82%;border-radius:6px;border:2px solid #8a0000;background:#0d0000;color:#fff;font-size:16px;margin:0 auto 14px auto;text-align:center}
+#admin-input{display:none;padding:10px;width:82%;border-radius:6px;border:2px solid #8a0000;background:#060000;color:#fff;font-size:16px;margin:0 auto 14px auto;text-align:center}
 #game-canvas{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:1}
 #hud{display:none;position:fixed;inset:0;pointer-events:none;z-index:5}
 #top-controls{pointer-events:auto;position:absolute;top:15px;right:15px;display:flex;gap:8px}
-.hud-btn{background:#4a0000;color:#fff;border:2px solid #ff2a2a;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:bold}
-.hud-btn:hover{background:#850000}
-#status-bar{position:absolute;top:15px;left:15px;background:rgba(20,0,0,.85);padding:10px 15px;border-radius:8px;border:1px solid #900;font-size:14px;line-height:1.5}
-#controls-hint{position:absolute;bottom:85px;left:15px;background:rgba(0,0,0,.75);padding:8px 12px;border-radius:6px;font-size:13px;color:#fbb}
-#story-banner{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(12,0,0,.92);border:2px solid #a00;padding:12px 22px;border-radius:10px;max-width:88%;text-align:center;font-size:16px}
+.hud-btn{background:rgba(60,0,0,.9);color:#fff;border:2px solid #ff2a2a;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:bold}
+.hud-btn:hover{background:#990000}
+#status-bar{position:absolute;top:15px;left:15px;background:rgba(10,0,0,.88);padding:10px 15px;border-radius:8px;border:1px solid #700;font-size:14px;line-height:1.55;box-shadow:0 4px 18px #000}
+#controls-hint{position:absolute;bottom:85px;left:15px;background:rgba(0,0,0,.8);padding:8px 12px;border-radius:6px;font-size:13px;color:#fbb}
+#story-banner{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(8,0,0,.94);border:2px solid #800;padding:12px 22px;border-radius:10px;max-width:88%;text-align:center;font-size:16px;box-shadow:0 4px 24px #000}
 </style>
 </head>
 <body>
@@ -65,7 +65,7 @@ body,html{width:100%;height:100%;overflow:hidden;background:#140000;color:#fdd}
   </div>
 </div>
 <div id="cutscene-screen">
-  <canvas id="cutscene-art" width="680" height="300"></canvas>
+  <canvas id="cutscene-art" width="700" height="310"></canvas>
   <div id="cutscene-text"></div>
   <div class="modal-buttons">
     <button class="ui-btn" id="cutscene-next">Next</button>
@@ -96,8 +96,19 @@ body,html{width:100%;height:100%;overflow:hidden;background:#140000;color:#fdd}
   </div>
 </div>
 <script>
+
 var bgC=document.getElementById('bg-trees'),bgX=bgC.getContext('2d');
-function drawTrees(){bgC.width=window.innerWidth;bgC.height=window.innerHeight;bgX.fillStyle='#0d0000';for(var i=0;i<28;i++){var x=(i/28)*bgC.width+(i%3)*12;bgX.fillRect(x,0,12+(i%4)*5,bgC.height);}}
+function drawTrees(){
+  bgC.width=window.innerWidth;bgC.height=window.innerHeight;
+  bgX.clearRect(0,0,bgC.width,bgC.height);
+  for(var i=0;i<36;i++){
+    var x=(i/36)*bgC.width+(i%3)*14,w=8+(i%5)*6;
+    bgX.fillStyle=i%2===0?'#080000':'#160101';
+    bgX.fillRect(x,0,w,bgC.height);
+    bgX.fillRect(x-18,bgC.height*0.22,42,4);
+    bgX.fillRect(x-12,bgC.height*0.48,34,3);
+  }
+}
 drawTrees();window.addEventListener('resize',drawTrees);
 
 var coins=50,unlockedSecret=false,ownedChars=new Array('Jim'),equippedWeapon='Flashlight',selectedSkin='Jim',questsDone={cp:false,crouch:false,hide:false,sudie:false};
@@ -130,6 +141,7 @@ function playNote(f,d){
     o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d/1000+0.15);
   }catch(e){}
 }
+function playHeartbeat(){playNote(58,110);setTimeout(function(){playNote(48,140);},140);}
 function stepRabbit(){if(!musicOn)return;playNote(notes[rabbitStep%notes.length],260);rabbitStep++;rabbitTimer=setTimeout(stepRabbit,300);}
 function clickSfx(){playNote(180,70);}
 
@@ -203,22 +215,28 @@ var slide=0,slides=new Array(
 );
 function showSlide(i){
   slide=i;var c=document.getElementById('cutscene-art'),cx=c.getContext('2d');
-  cx.fillStyle='#1f0303';cx.fillRect(0,0,680,300);cx.fillStyle='#fd7';cx.font='bold 24px Georgia';cx.textAlign='center';
-  if(slides[i].s==='pizza'){cx.fillText('THE PIZZA PLACE - CREEPY SMILES',340,150);}
-  else if(slides[i].s==='portal'){cx.strokeStyle='#f03';cx.lineWidth=6;cx.beginPath();cx.arc(340,150,80,0,Math.PI*2);cx.stroke();cx.fillText('FALLING THROUGH THE PORTAL',340,155);}
-  else if(slides[i].s==='sign'){cx.fillText('SIGN: "Welcome to The Red Woods"',340,150);}
-  else{cx.fillText('LUKE & GRANT TUTORIAL',340,150);}
+  var g=cx.createRadialGradient(350,155,20,350,155,360);g.addColorStop(0,'#240404');g.addColorStop(1,'#030000');
+  cx.fillStyle=g;cx.fillRect(0,0,700,310);cx.textAlign='center';
+  if(slides[i].s==='pizza'){
+    cx.fillStyle='#8a0d00';cx.fillRect(230,18,240,40);cx.fillStyle='#fd5';cx.font='bold 20px Georgia';cx.fillText('THE PIZZA PLACE',350,45);
+    cx.fillStyle='#c99878';cx.beginPath();cx.arc(160,150,34,0,Math.PI*2);cx.arc(540,150,34,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#000';cx.fillRect(145,138,7,7);cx.fillRect(168,138,7,7);cx.fillRect(525,138,7,7);cx.fillRect(548,138,7,7);
+    cx.strokeStyle='#000';cx.lineWidth=3;cx.beginPath();cx.arc(160,154,20,0.1,Math.PI-0.1);cx.stroke();
+    cx.beginPath();cx.arc(540,154,20,0.1,Math.PI-0.1);cx.stroke();
+    cx.fillStyle='#e82';cx.beginPath();cx.arc(350,235,44,0,Math.PI*2);cx.fill();
+  }else if(slides[i].s==='portal'){
+    for(var r=125;r>15;r-=20){cx.strokeStyle=r%40===0?'#ff0033':'#6600aa';cx.lineWidth=7;cx.beginPath();cx.arc(350,155,r,0,Math.PI*2);cx.stroke();}
+    cx.fillStyle='#fdd';cx.font='bold 20px Georgia';cx.fillText('FALLING THROUGH THE PORTAL...',350,162);
+  }else if(slides[i].s==='sign'){
+    cx.fillStyle='#2e1509';cx.fillRect(340,155,20,145);cx.fillStyle='#4d2511';cx.fillRect(190,85,320,80);
+    cx.strokeStyle='#f22';cx.lineWidth=3;cx.strokeRect(190,85,320,80);cx.fillStyle='#fdd';cx.font='bold 21px Georgia';cx.fillText('Welcome to The Red Woods',350,132);
+  }else{
+    cx.fillStyle='#194875';cx.fillRect(210,105,65,140);cx.fillStyle='#176332';cx.fillRect(425,105,65,140);
+    cx.fillStyle='#fff';cx.font='bold 18px Georgia';cx.fillText('LUKE',242,92);cx.fillText('GRANT',457,92);
+  }
   document.getElementById('cutscene-text').textContent=slides[i].t;
-  document.getElementById('cutscene-next').textContent=i===3?'Start Floor 1':'Next';
-}
-document.getElementById('btn-play').onclick=function(){clickSfx();document.getElementById('title-screen').style.display='none';document.getElementById('cutscene-screen').style.display='flex';showSlide(0);};
-document.getElementById('cutscene-next').onclick=function(){clickSfx();if(slide<3)showSlide(slide+1);else{document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);}};
-document.getElementById('cutscene-skip').onclick=function(){clickSfx();document.getElementById('cutscene-screen').style.display='none';startLvl('story',1);};
-
-document.getElementById('btn-sudie').onclick=function(){
-  clickSfx();
-  dialog('SUDIE L. WILLIAMS TAG','Survive The Mother & her Children in the school hallways and classrooms for 45 seconds! (+60c)',new Array({t:'Enter Sudie Halls',f:function(){closeDlg();startLvl('sudie',1);}},{t:'Back',f:closeDlg}),false);
-};
+### BOX 3 (Middle-Bottom: Hyper-Realistic Monster Anatomy & Level Spawner)
+```javascript
 var paused=false,active=false,mode='story',floor=1;
 function pauseGame(){
   if(!active)return;clickSfx();paused=true;
@@ -228,7 +246,7 @@ document.getElementById('pause-btn').onclick=pauseGame;
 document.getElementById('hud-restart-btn').onclick=function(){clickSfx();startLvl(mode,floor);};
 function toMenu(){paused=false;active=false;closeDlg();document.getElementById('hud').style.display='none';document.getElementById('game-canvas').style.display='none';document.getElementById('title-screen').style.display='flex';updateUI();}
 
-var cv=document.getElementById('game-canvas'),cx=cv.getContext('2d'),keys={},pl={x:0,z:0,a:0,c:false,t:false,b:false},ents=new Array(),cps=0,totCp=3,sTime=45,stun=0,swTurn=false;
+var cv=document.getElementById('game-canvas'),cx=cv.getContext('2d'),keys={},pl={x:0,z:0,a:0,c:false,t:false,b:false},ents=new Array(),cps=0,totCp=3,sTime=45,stun=0,swTurn=false,bob=0,hbTimer=0,fogOff=0;
 document.addEventListener('keydown',function(e){
   keys[e.code]=true;if(!active)return;
   if(e.code==='KeyP'||e.code==='Escape')pauseGame();
@@ -243,6 +261,80 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('keyup',function(e){keys[e.code]=false;});
 
+function drawRealisticEntity(cx,ent,sx,ty,ow,oh,dist){
+  var shade=Math.max(0.08,1-dist/40);
+  cx.save();
+  // Ground Contact Shadow
+  cx.fillStyle='rgba(0,0,0,0.65)';
+  cx.beginPath();cx.ellipse(sx,ty+oh,ow*0.65,oh*0.09,0,0,Math.PI*2);cx.fill();
+
+  if(ent.tp==='tree'){
+    var g=cx.createLinearGradient(sx-ow/2,ty,sx+ow/2,ty);
+    g.addColorStop(0,'#060101');g.addColorStop(0.3,'#2e0707');g.addColorStop(0.55,'#190303');g.addColorStop(1,'#040000');
+    cx.fillStyle=g;cx.fillRect(sx-ow/2,ty,ow,oh);
+    // Bark fissures
+    cx.strokeStyle='#050000';cx.lineWidth=Math.max(1,ow*0.04);
+    cx.beginPath();cx.moveTo(sx-ow*0.15,ty+oh*0.1);cx.lineTo(sx-ow*0.1,ty+oh*0.9);cx.moveTo(sx+ow*0.12,ty+oh*0.2);cx.lineTo(sx+ow*0.08,ty+oh*0.85);cx.stroke();
+    cx.fillStyle='#120101';cx.beginPath();cx.arc(sx,ty,ow*2.1,0,Math.PI*2);cx.fill();
+  }else if(ent.tp==='bush'){
+    var bg=cx.createRadialGradient(sx,ty+oh*0.35,ow*0.08,sx,ty+oh*0.55,ow*0.65);
+    bg.addColorStop(0,'#1e4d1e');bg.addColorStop(0.6,'#0c260c');bg.addColorStop(1,'#020a02');
+    cx.fillStyle=bg;cx.beginPath();cx.arc(sx,ty+oh*0.65,ow*0.58,Math.PI,0);cx.fill();
+  }else if(ent.tp==='cp'){
+    var lg=cx.createRadialGradient(sx,ty+oh*0.3,2,sx,ty+oh*0.3,ow*1.7);
+    lg.addColorStop(0,'rgba(255,215,90,.95)');lg.addColorStop(0.4,'rgba(255,110,10,.35)');lg.addColorStop(1,'rgba(255,60,0,0)');
+    cx.fillStyle=lg;cx.beginPath();cx.arc(sx,ty+oh*0.3,ow*1.7,0,Math.PI*2);cx.fill();
+    cx.fillStyle=ent.act?'#ffd24c':'#291a00';cx.fillRect(sx-ow*0.18,ty+oh*0.2,ow*0.36,oh*0.8);
+  }else if(ent.tp==='mother'){
+    // Bloated Slug Torso + Glistening Highlight + Reaching Claws
+    var mg=cx.createRadialGradient(sx-ow*0.1,ty+oh*0.45,ow*0.08,sx,ty+oh*0.6,ow*0.65);
+    mg.addColorStop(0,'#8f2447');mg.addColorStop(0.55,'#4a0b20');mg.addColorStop(1,'#170208');
+    cx.fillStyle=mg;cx.beginPath();cx.ellipse(sx,ty+oh*0.68,ow*0.58,oh*0.36,0,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(sx,ty+oh*0.32,ow*0.26,0,Math.PI*2);cx.fill();
+    cx.strokeStyle='#6e1633';cx.lineWidth=Math.max(3,ow*0.09);
+    cx.beginPath();cx.moveTo(sx-ow*0.35,ty+oh*0.48);cx.lineTo(sx-ow*0.92,ty+oh*0.22);cx.moveTo(sx+ow*0.35,ty+oh*0.48);cx.lineTo(sx+ow*0.92,ty+oh*0.22);cx.stroke();
+    cx.fillStyle='#ff1a40';cx.beginPath();cx.arc(sx-ow*0.09,ty+oh*0.3,ow*0.045,0,Math.PI*2);cx.arc(sx+ow*0.09,ty+oh*0.3,ow*0.045,0,Math.PI*2);cx.fill();
+  }else if(ent.tp==='steve'){
+    // Rotted Teddy Bear with Holes, Stuffing & Glowing Red Eye
+    var sg2=cx.createRadialGradient(sx,ty+oh*0.4,ow*0.05,sx,ty+oh*0.5,ow*0.45);
+    sg2.addColorStop(0,'#6e4324');sg2.addColorStop(1,'#291609');
+    cx.fillStyle=sg2;
+    cx.beginPath();cx.arc(sx-ow*0.28,ty+oh*0.18,ow*0.15,0,Math.PI*2);cx.arc(sx+ow*0.28,ty+oh*0.18,ow*0.15,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(sx,ty+oh*0.36,ow*0.32,0,Math.PI*2);cx.fill();
+    cx.fillRect(sx-ow*0.34,ty+oh*0.56,ow*0.68,oh*0.44);
+    // Rotted holes + stuffing
+    cx.fillStyle='#120702';cx.beginPath();cx.arc(sx+ow*0.14,ty+oh*0.72,ow*0.11,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#cbbba0';cx.beginPath();cx.arc(sx+ow*0.16,ty+oh*0.74,ow*0.05,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#ff0000';cx.beginPath();cx.arc(sx-ow*0.12,ty+oh*0.33,ow*0.05,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#000';cx.beginPath();cx.arc(sx+ow*0.12,ty+oh*0.33,ow*0.05,0,Math.PI*2);cx.fill();
+  }else if(ent.tp==='list'){
+    // Tall Skinny Blind Creature Covered in Bleeding Cuts
+    cx.fillStyle='#7d6d67';cx.fillRect(sx-ow*0.16,ty+oh*0.14,ow*0.32,oh*0.86);
+    cx.beginPath();cx.arc(sx,ty+oh*0.11,ow*0.19,0,Math.PI*2);cx.fill();
+    cx.strokeStyle='#7a0000';cx.lineWidth=Math.max(1.5,ow*0.03);
+    cx.beginPath();cx.moveTo(sx-ow*0.14,ty+oh*0.26);cx.lineTo(sx+ow*0.14,ty+oh*0.42);cx.moveTo(sx+ow*0.12,ty+oh*0.54);cx.lineTo(sx-ow*0.12,ty+oh*0.7);cx.moveTo(sx-ow*0.1,ty+oh*0.78);cx.lineTo(sx+ow*0.1,ty+oh*0.9);cx.stroke();
+  }else if(ent.tp==='crawl'){
+    // Tiny Crawling Humanoid with Sharp Teeth
+    cx.fillStyle='#8f2b2b';cx.beginPath();cx.ellipse(sx,ty+oh*0.76,ow*0.46,oh*0.21,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#fff';cx.fillRect(sx-ow*0.16,ty+oh*0.76,ow*0.06,oh*0.08);cx.fillRect(sx-ow*0.03,ty+oh*0.76,ow*0.06,oh*0.08);cx.fillRect(sx+ow*0.1,ty+oh*0.76,ow*0.06,oh*0.08);
+    cx.fillStyle='#f00';cx.fillRect(sx-ow*0.18,ty+oh*0.66,ow*0.07,ow*0.07);cx.fillRect(sx+ow*0.11,ty+oh*0.66,ow*0.07,ow*0.07);
+  }else{
+    cx.fillStyle=ent.col;cx.fillRect(sx-ow/2,ty,ow,oh);
+    if(ent.tp==='sw'&&swTurn){
+      // Sharp elongated fingers
+      cx.strokeStyle='#ff2222';cx.lineWidth=2;
+      cx.beginPath();cx.moveTo(sx-ow*0.5,ty+oh*0.5);cx.lineTo(sx-ow*0.85,ty+oh*0.85);cx.moveTo(sx+ow*0.5,ty+oh*0.5);cx.lineTo(sx+ow*0.85,ty+oh*0.85);cx.stroke();
+    }
+    if(ent.tp==='ban'){cx.fillStyle='#fff';cx.font='bold 14px Georgia';cx.textAlign='center';cx.fillText('SUDIE L. WILLIAMS TAG',sx,ty+oh*0.6);}
+  }
+  if(ent.nm&&ent.tp!=='ban'){
+    cx.fillStyle=ent.tp==='door'?'#fc9':'#f33';cx.font='bold 12px Georgia';cx.textAlign='center';cx.fillText(ent.nm,sx,ty-6);
+  }
+  cx.fillStyle='rgba(0,0,0,'+(1-shade)+')';cx.fillRect(sx-ow,ty-20,ow*2,oh+30);
+  cx.restore();
+}
+
+
 function startLvl(m,fl){
   mode=m;floor=fl;
   document.getElementById('title-screen').style.display='none';cv.style.display='block';document.getElementById('hud').style.display='block';
@@ -251,10 +343,10 @@ function startLvl(m,fl){
   if(m==='sudie'){
     document.getElementById('level-label').textContent='SUDIE L. WILLIAMS TAG';
     for(var z=6;z<=54;z+=8){
-      ents.push({tp:'wall',x:-5.5,z:z,col:'#2b2222',w:1.5,h:1.2},{tp:'wall',x:5.5,z:z,col:'#2b2222',w:1.5,h:1.2});
-      ents.push({tp:'door',nm:'ROOM '+(100+z),x:-4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95},{tp:'door',nm:'ROOM '+(200+z),x:4.6,z:z+3,col:'#5c3317',w:1.2,h:0.95});
+      ents.push({tp:'wall',x:-5.5,z:z,col:'#241c1c',w:1.5,h:1.2},{tp:'wall',x:5.5,z:z,col:'#241c1c',w:1.5,h:1.2});
+      ents.push({tp:'door',nm:'ROOM '+(100+z),x:-4.6,z:z+3,col:'#4a2811',w:1.2,h:0.95},{tp:'door',nm:'ROOM '+(200+z),x:4.6,z:z+3,col:'#4a2811',w:1.2,h:0.95});
       if(z%16===6)ents.push({tp:'ban',nm:'SUDIE L. WILLIAMS TAG',x:0,z:z+4,col:'#800',w:3.4,h:0.35});
-      ents.push({tp:'bush',x:-3.2,z:z+1,col:'#1a3a2a',w:1.5,h:0.5});
+      ents.push({tp:'bush',x:-3.2,z:z+1,col:'#153022',w:1.5,h:0.5});
     }
     ents.push({tp:'mother',nm:'THE MOTHER',x:0,z:32,col:'#590026',w:2.5,h:0.85});
     for(var ch=0;ch<4;ch++)ents.push({tp:'child',nm:'MOTHERS CHILD',x:-3+ch*2,z:22+ch*3,col:'#914',w:0.8,h:0.4});
@@ -262,7 +354,7 @@ function startLvl(m,fl){
   }else{
     document.getElementById('level-label').textContent='Floor '+fl+'/3';totCp=2+fl;
     document.getElementById('cp-count').textContent='0/'+totCp+' Checkpoints';
-    for(var i=0;i<40;i++){
+    for(var i=0;i<44;i++){
       var tx=(Math.random()-0.5)*70,tz=(Math.random()-0.5)*70;if(Math.hypot(tx,tz)<5)continue;
       ents.push({tp:'tree',x:tx,z:tz,col:'#2b0505',w:1.4,h:1});
       if(i%2===0)ents.push({tp:'bush',x:tx+2.2,z:tz,col:'#0d3b0d',w:1.8,h:0.45});
@@ -286,11 +378,14 @@ function loop(now){
   if(!active)return;requestAnimationFrame(loop);
   var dt=(now-lastT)/1000;lastT=now;if(paused)return;
   cv.width=window.innerWidth;cv.height=window.innerHeight;if(stun>0)stun--;
+  fogOff+=dt*18;
+
   if(keys['ArrowLeft']||keys['KeyA'])pl.a-=0.045;
   if(keys['ArrowRight']||keys['KeyD'])pl.a+=0.045;
   var mv=false,sp=pl.c?0.06:0.145;
   if(keys['KeyW']||keys['ArrowUp']){pl.x+=Math.sin(pl.a)*sp;pl.z+=Math.cos(pl.a)*sp;pl.t=false;pl.b=false;mv=true;}
   if(keys['KeyS']||keys['ArrowDown']){pl.x-=Math.sin(pl.a)*sp;pl.z-=Math.cos(pl.a)*sp;pl.t=false;pl.b=false;mv=true;}
+  bob+=mv?0.22:0.04;
   document.getElementById('player-state').textContent=pl.t?'In Tree':pl.b?'Hidden':pl.c?'Crouching':'Walking';
 
   if(mode==='sudie'){
@@ -298,6 +393,7 @@ function loop(now){
     if(sTime<=0){paused=true;coins+=60;questsDone.sudie=true;save();dialog('SUNRISE!','Survived Sudie L. Williams TAG! (+60c)',new Array({t:'Lobby',f:toMenu}),false);return;}
   }
 
+  var nearestMon=99;
   for(var i=0;i<ents.length;i++){
     var e=ents[i],dx=pl.x-e.x,dz=pl.z-e.z,d=Math.hypot(dx,dz);
     if(e.tp==='cp'&&e.act&&d<2.2){
@@ -310,6 +406,8 @@ function loop(now){
         return;
       }
     }
+    var mon=(e.tp==='steve'||e.tp==='list'||e.tp==='mother'||e.tp==='child'||(e.tp==='mimic'&&e.tw)||(e.tp==='sw'&&swTurn)||e.tp==='crawl');
+    if(mon&&d<nearestMon)nearestMon=d;
     if(stun===0&&!pl.b){
       if(e.tp==='steve'){var ang=Math.atan2(e.x-pl.x,e.z-pl.z),df=Math.abs(Math.atan2(Math.sin(ang-pl.a),Math.cos(ang-pl.a)));if(df>0.65&&d>1.2){e.x+=(dx/d)*0.06;e.z+=(dz/d)*0.06;}}
       if(e.tp==='list'){if(d<8&&pl.c&&!questsDone.crouch){questsDone.crouch=true;coins+=25;save();}if(mv&&!pl.c&&!pl.t){e.x+=(dx/d)*0.065;e.z+=(dz/d)*0.065;}}
@@ -318,28 +416,52 @@ function loop(now){
       if(e.tp==='mimic'){if(d<10)e.tw=true;if(e.tw&&!pl.t){e.col='#f06';e.nm='TWEAKING MIMIC!';e.x+=(dx/d)*0.065+(Math.random()-0.5)*0.25;e.z+=(dz/d)*0.065;}}
       if(e.tp==='sw'&&cps>=1){swTurn=true;e.col='#f11';e.nm='SKINWALKER!';if(!pl.t){e.x+=(dx/d)*0.06;e.z+=(dz/d)*0.06;}}
       if(e.tp==='crawl'){e.x+=(dx/d)*0.052;e.z+=(dz/d)*0.052;}
-      var mon=(e.tp==='steve'||e.tp==='list'||e.tp==='mother'||e.tp==='child'||(e.tp==='mimic'&&e.tw)||(e.tp==='sw'&&swTurn)||e.tp==='crawl');
       if(mon&&!pl.t&&d<1.3){paused=true;dialog('CAUGHT!',e.nm+' caught '+selectedSkin+'!',new Array({t:'Restart',f:function(){closeDlg();startLvl(mode,floor);}},{t:'Main Menu',f:toMenu}),false);return;}
     }
   }
 
-  var W=cv.width,H=cv.height,hor=H*(pl.t?0.68:(pl.c?0.42:0.5));
-  cx.fillStyle=mode==='sudie'?'#1a1418':'#260000';cx.fillRect(0,0,W,hor);
-  cx.fillStyle=mode==='sudie'?'#2a2222':'#140303';cx.fillRect(0,hor,W,H-hor);
+  if(nearestMon<9){hbTimer-=dt;if(hbTimer<=0){playHeartbeat();hbTimer=Math.max(0.35,nearestMon*0.12);}}
+
+  var W=cv.width,H=cv.height,bobY=Math.sin(bob)*(mv?8:2),hor=H*(pl.t?0.68:(pl.c?0.42:0.5))+bobY;
+  var sg=cx.createLinearGradient(0,0,0,hor);
+  if(mode==='sudie'){sg.addColorStop(0,'#050508');sg.addColorStop(1,'#1f1212');}
+  else{sg.addColorStop(0,'#030000');sg.addColorStop(1,'#330101');}
+  cx.fillStyle=sg;cx.fillRect(0,0,W,hor);
+
+  var gg=cx.createLinearGradient(0,hor,0,H);
+  gg.addColorStop(0,mode==='sudie'?'#1a1515':'#140101');gg.addColorStop(1,'#020000');
+  cx.fillStyle=gg;cx.fillRect(0,hor,W,H-hor);
+
+  // Textured Ground Scanlines
+  cx.fillStyle='rgba(0,0,0,0.28)';
+  for(var gy=hor+6;gy<H;gy+=14){cx.fillRect(0,gy,W,3);}
 
   var rl=ents.map(function(e){var rx=e.x-pl.x,rz=e.z-pl.z,d=Math.hypot(rx,rz),a=Math.atan2(rx,rz)-pl.a;a=Math.atan2(Math.sin(a),Math.cos(a));return{e:e,d:d,a:a};}).filter(function(it){return it.d>0.4&&it.d<44&&Math.abs(it.a)<1.1;});
   rl.sort(function(a,b){return b.d-a.d;});
   for(var r=0;r<rl.length;r++){
     var it=rl[r],ent=it.e,sx=W*0.5+Math.tan(it.a)*(W*0.65),sc=(H*0.7)/it.d,ow=ent.w*sc,oh=ent.h*sc*1.6,ty=hor-oh*0.65;
-    cx.fillStyle=ent.col;cx.fillRect(sx-ow/2,ty,ow,oh);
-    if(ent.tp==='ban'){cx.fillStyle='#fff';cx.font='bold 14px Georgia';cx.textAlign='center';cx.fillText('SUDIE L. WILLIAMS TAG',sx,ty+oh*0.6);}
-    else if(ent.nm||ent.tp==='cp'){
-      cx.fillStyle=ent.tp==='cp'?'#fe5':'#f22';
-      if(ent.nm&&ent.tp!=='door'){cx.fillRect(sx-ow*0.22,ty+oh*0.2,ow*0.14,ow*0.14);cx.fillRect(sx+ow*0.08,ty+oh*0.2,ow*0.14,ow*0.14);}
-      cx.font='bold 12px Georgia';cx.textAlign='center';cx.fillText(ent.tp==='cp'?'CHECKPOINT':ent.nm,sx,ty-5);
-    }
+    drawRealisticEntity(cx,ent,sx,ty,ow,oh,it.d);
   }
-  if(pl.b){cx.fillStyle='rgba(10,45,10,0.55)';cx.fillRect(0,0,W,H);}
+
+  // Drifting Volumetric Fog Layers
+  cx.fillStyle=mode==='sudie'?'rgba(180,180,190,0.04)':'rgba(120,10,10,0.06)';
+  for(var f=0;f<4;f++){
+    var fx=((fogOff*(1+f*0.3)+f*240)%(W+300))-150;
+    cx.beginPath();cx.ellipse(fx,hor+f*25,220,38,0,0,Math.PI*2);cx.fill();
+  }
+
+  // Dynamic Flashlight Beam + Danger Vignette
+  var vig=cx.createRadialGradient(W/2+Math.sin(bob)*6,H/2+bobY,W*0.09,W/2,H/2,W*0.62);
+  vig.addColorStop(0,'rgba(255,248,225,0.09)');
+  vig.addColorStop(0.5,'rgba(0,0,0,0.52)');
+  vig.addColorStop(1,nearestMon<7?'rgba(150,0,0,0.92)':'rgba(0,0,0,0.95)');
+  cx.fillStyle=vig;cx.fillRect(0,0,W,H);
+
+  // Subtle Camera Film Grain
+  cx.fillStyle='rgba(255,255,255,0.025)';
+  for(var n=0;n<60;n++){cx.fillRect(Math.random()*W,Math.random()*H,2,2);}
+
+  if(pl.b){cx.fillStyle='rgba(4,24,4,0.72)';cx.fillRect(0,0,W,H);}
 }
 </script>
 </body>
