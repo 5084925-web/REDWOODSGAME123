@@ -319,7 +319,7 @@ function pauseGame(){
 }
 document.getElementById('pause-btn').onclick=pauseGame;
 document.getElementById('hud-restart-btn').onclick=function(){clickSfx();startLvl(mode,floor);};
-function toMenu(){paused=false;active=false;closeDlg();document.getElementById('hud').style.display='none';document.getElementById('game-canvas').style.display='none';document.getElementById('title-screen').style.display='flex';updateUI();}
+function toMenu(){paused=false;active=false;stopEerieLevelMusic();closeDlg();document.getElementById('hud').style.display='none';document.getElementById('game-canvas').style.display='none';document.getElementById('title-screen').style.display='flex';updateUI();}
 
 var cv=document.getElementById('game-canvas'),cx=cv.getContext('2d'),keys={},pl={x:0,z:0,a:0,c:false,t:false,b:false},ents=new Array(),cps=0,totCp=3,sTime=45,stun=0,swTurn=false,bob=0,hbTimer=0,fogOff=0;
 document.addEventListener('keydown',function(e){
@@ -454,9 +454,6 @@ function startLvl(m,fl){
   requestAnimationFrame(loop);
 }
 
-var origToMenu=toMenu;
-toMenu=function(){stopEerieLevelMusic();origToMenu();};
-
 cv.onclick=function(){if(active&&!paused&&cv.requestPointerLock)cv.requestPointerLock();};
 var lastMouseX=null,lastMouseY=null,mouseEdgeTurn=0;
 document.addEventListener('mousemove',function(e){
@@ -477,7 +474,6 @@ document.addEventListener('mousemove',function(e){
     else mouseEdgeTurn=0;
   }
 });
-
 var lastT=performance.now();
 function loop(now){
   if(!active)return;requestAnimationFrame(loop);
@@ -586,3 +582,6 @@ function loop(now){
 
   if(pl.b){cx.fillStyle='rgba(25,4,4,0.75)';cx.fillRect(0,0,W,H);}
 }
+</script>
+</body>
+</html>
