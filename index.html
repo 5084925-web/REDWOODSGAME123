@@ -8,7 +8,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: Georgia, serif; }
   body, html { width: 100%; height: 100%; overflow: hidden; background: #140000; color: #ffdddd; }
 
-  /* TITLE SCREEN */
   #title-screen {
     position: fixed; inset: 0; z-index: 10;
     background: radial-gradient(circle at 50% 45%, #a80000 0%, #3d0000 65%, #120000 100%);
@@ -49,7 +48,6 @@
   }
   .bottom-bar .menu-btn { font-size: clamp(16px, 2.2vw, 24px); padding: 12px 26px; }
 
-  /* CUTSCENE OVERLAY */
   #cutscene-screen {
     display: none; position: fixed; inset: 0; z-index: 30; background: #090000;
     flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
@@ -62,7 +60,6 @@
     max-width: 720px; font-size: 20px; line-height: 1.55; margin-bottom: 22px; min-height: 95px;
   }
 
-  /* POPUP MODALS */
   .modal {
     display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
     z-index: 50; align-items: center; justify-content: center;
@@ -87,7 +84,6 @@
     background: #0d0000; color: #fff; font-size: 16px; margin: 0 auto 14px auto; text-align: center;
   }
 
-  /* 3D GAME SCREEN & HUD */
   #game-canvas { display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
   #hud { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; }
   #top-controls { pointer-events: auto; position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; }
@@ -115,7 +111,6 @@
 </head>
 <body>
 
-<!-- TITLE SCREEN -->
 <div id="title-screen">
   <canvas id="bg-trees"></canvas>
   <img id="title-photo" src="title.png" onerror="this.style.display='none'" alt="">
@@ -142,7 +137,6 @@
   </div>
 </div>
 
-<!-- CUTSCENE SCREEN -->
 <div id="cutscene-screen">
   <canvas id="cutscene-art" width="680" height="320"></canvas>
   <div id="cutscene-text"></div>
@@ -152,7 +146,6 @@
   </div>
 </div>
 
-<!-- 3D GAME CANVAS & HUD -->
 <canvas id="game-canvas"></canvas>
 <div id="hud">
   <div id="status-bar">
@@ -171,7 +164,6 @@
   <div id="story-banner">Welcome to The Red Woods...</div>
 </div>
 
-<!-- MODAL DIALOG -->
 <div id="modal" class="modal">
   <div class="modal-box">
     <h2 id="modal-title">Title</h2>
@@ -203,7 +195,7 @@
 
   var coins = 50;
   var unlockedSecret = false;
-  var ownedChars = ['Jim'];
+  var ownedChars = new Array('Jim');
   var equippedWeapon = 'Flashlight';
   var selectedSkin = 'Jim';
   var questsDone = { cp: false, crouch: false, hide: false, sudie: false };
@@ -230,3 +222,14 @@
       localStorage.setItem('rw_chars', JSON.stringify(ownedChars));
       localStorage.setItem('rw_weapon', equippedWeapon);
       localStorage.setItem('rw_skin', selectedSkin);
+      localStorage.setItem('rw_quests', JSON.stringify(questsDone));
+    } catch (e) {}
+    updateWalletUI();
+  }
+
+  // DAISY BELL MUSIC BOX
+  var musicOn = false;
+  var audioCtx = null;
+  var daisyTimer = null;
+  var daisyStep = 0;
+
